@@ -6,6 +6,7 @@ from agent.agente_analizador_licitaciones import agente_analizador_licitaciones
 from agent.agente_generador_formularios import agente_generador_formularios
 
 db_url = "sqlite:///./sessions_db.sqlite"
+# Configure the artifact service to handle DOCX file storage
 artifact_service = InMemoryArtifactService()
 session_service = DatabaseSessionService(db_url)
 

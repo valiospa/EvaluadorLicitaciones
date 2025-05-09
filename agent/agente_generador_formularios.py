@@ -1,10 +1,15 @@
 from google.adk.agents import Agent
-from agent.models import MODEL_GEMINI_2_5_PRO
+from agent.models import MODEL_GEMINI_2_5_PRO, MODEL_GEMINI_2_5_FLASH
+from agent.tools.markdown_to_docx import convert_to_docx
+from google.adk.tools import FunctionTool
+
+save_to_docx = FunctionTool(func=convert_to_docx)
 
 agente_generador_formularios = Agent(
-    model=MODEL_GEMINI_2_5_PRO,
+    model=MODEL_GEMINI_2_5_FLASH,
     name="agente_generador_formularios",
     description="Agente especializado en generación de formularios entregables para licitaciones",
+    tools=[save_to_docx],
     instruction=(
         """
       {reporte_licitacion}
@@ -20,12 +25,10 @@ agente_generador_formularios = Agent(
       2. Generar el formulario en versión editable con Markdown esforzándote por que el formulario sea lo más similar posible al contenido de la licitación.
       3. Compara el formulario generado con el contenido de la licitación y corrige cualquier diferencia.
       4. Repite los pasos 2 y 3 hasta un máximo de 3 veces. Si despues de estos intentos quedan algunas diferencias pendientes, devuelve el formulario generado, indicando las diferencias pendientes.
+      5. Utiliza el tool "save_to_docx" para convertir el formulario generado en un archivo DOCX descargable.
 
       El resultado de esta generación se debe titular "Formularios Entregables".
-
-      Responderás de forma concisa y directa usando raw Markdown, sin explicaciones innecesarias
-      Delimitando el resultado con ```markdown y ```
-      Al finalizar agregar la línea "Generación de formularios completada".
+      Debe listar los nombres de los formularios disponibles para descargar en formato DOCX.
       """
     ),
     output_key="formularios_entregables",
