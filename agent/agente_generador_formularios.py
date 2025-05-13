@@ -1,6 +1,6 @@
 from google.adk.agents import Agent
 from agent.models import MODEL_GEMINI_2_5_PRO, MODEL_GEMINI_2_5_FLASH
-from agent.tools.markdown_to_docx import convert_to_docx
+from agent.tools.markdown_to_docx import convert_to_docx, load_artifacts
 from google.adk.tools import FunctionTool
 
 save_to_docx = FunctionTool(func=convert_to_docx)
@@ -10,6 +10,7 @@ agente_generador_formularios = Agent(
     name="agente_generador_formularios",
     description="Agente especializado en generación de formularios entregables para licitaciones",
     tools=[save_to_docx],
+    # after_tool_callback=load_artifacts,
     instruction=(
         """
       {reporte_licitacion}

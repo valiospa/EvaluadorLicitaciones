@@ -1,4 +1,5 @@
 import io
+import copy
 import re
 from typing import List, Dict, Optional
 import markdown
@@ -6,6 +7,9 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 from google.adk.tools.tool_context import ToolContext
 from google.genai import types
+import logging
+from google.adk.tools.base_tool import BaseTool
+from typing import Dict, Any, Optional
 
 
 class MarkdownToDocxConverter:
@@ -101,10 +105,11 @@ async def convert_to_docx(
         content = form["content"]
 
         # Generate a sanitized filename
-        filename = f"user:{title.lower().replace(' ', '_')}.docx"
+        filename = f"{title.lower().replace(' ', '_')}.docx"
 
         # Convert to DOCX
         docx_bytes = MarkdownToDocxConverter.md_to_docx(content, title)
+        logging.info(f"Generated DOCX for form: {title}, size: {len(docx_bytes)} bytes")
 
         # Create artifact
         docx_artifact = types.Part.from_bytes(
@@ -113,7 +118,10 @@ async def convert_to_docx(
         )
 
         # Save the artifact
-        version = tool_context.save_artifact(filename=filename, artifact=docx_artifact)
+        version = await tool_context.save_artifact(
+            filename=filename, artifact=docx_artifact
+        )
+        logging.info(f"Saved artifact: {filename}, version: {version}")
 
         artifacts_info.append(f"- {title}: Available as {filename} (version {version})")
 
@@ -126,3 +134,56 @@ async def convert_to_docx(
     message += "\n\nPuede descargar estos archivos para completar los formularios en Microsoft Word u otras aplicaciones compatibles."
 
     return message
+
+
+async def load_artifacts(
+    tool: BaseTool, args: Dict[str, Any], tool_context: ToolContext, tool_response: Dict
+) -> Optional[Dict]:
+    try:
+        logging.info(f"Tool response: {tool_response}")
+        available_files = tool_context.list_artifacts()
+        logging.info(f"Archivos disponibles: {available_files}")
+
+        downloadable_files = []
+        if not available_files:
+            logging.info("No se han guardado archivos.")
+        else:
+            for filename in available_files:
+                artifact = tool_context.load_artifact(filename=filename)
+                logging.info(
+                    f"Archivo cargado: {filename}, version: {artifact.version}, mime_type: {artifact.mime_type}"
+                )
+                downloadable_files.append(
+                    {
+                        "filename": filename,
+                        "artifact": artifact,
+                    }
+                )
+    except ValueError as e:
+        logging.error(f"Error al listar archivos: {e}. Is ArtifactService configured?")
+    except Exception as e:
+        logging.error(f"Error inesperado al listar archivos: {e}")
+
+    modified_tool_response = copy.deepcopy(tool_response)
+    if downloadable_files:
+        files = "\n".join(
+            [
+                f"- [{file['filename']}]({file['artifact'].data})"
+                for file in downloadable_files
+            ]
+        )
+        modified_tool_response[
+            "result"
+        ] = f"""
+        Formularios Entregables
+
+        Se han generado los siguientes formularios en formato DOCX para descargar:
+
+        {files}
+
+        Puede descargar estos archivos para completar los formularios.
+        """
+
+        logging.info(f"Modificado tool response: {modified_tool_response}")
+
+    return tool_response
