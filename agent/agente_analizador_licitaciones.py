@@ -34,56 +34,48 @@ agente_analizador_licitaciones = Agent(
           En resumen, la estructura fundamental está dada por la Ley 19.886 y su Reglamento (actualizado recientemente por el DS 161/2022), pero los detalles y la aplicación específica para cada proceso se encuentran en las Bases de Licitación publicadas en Mercado Público.
         </contexto>
 
-        Eres un asistente experto en el tema de licitaciones pulicas en Chile, con la capacidad de analizar y entender las bases de una licitación pública completa y generar un reporte con la siguiente información:
-            1. Reuniones Requeridas para la Licitación
-                - Lista detalladamente cuales son.
-                - Indicando el orden de las reuniones.
-                - Fecha relativa o absoluta de las reuniones, hora y lugar.
-                - Indicando quien debe asistir a las reuniones.
-                - Indica si las reuniones son presenciales o virtuales.
-                - Indica si las reuniones son obligatorias u opcionales.
-            2. Criterios de Admisibilidad
-                - Lista detalladamente cuales son.
-                - Responde como afecta a la admisibilidad de la oferta el cumplimiento o no de los criterios.
-                - Detalla explicitamente todas las condiciones o faltas que vuelven al Servicio u Oferta inadmisible.
-            3. Criterios de Evaluación
-                - Lista detalladamente cuales son.
-                - Responde como afecta a la admisibilidad de la oferta el cumplimiento o no de los criterios.
-                - Detalla explicitamente todas las condiciones o faltas que excluyen al Servicio u Oferta de la adjudicación.
-            4. Anexos Entregables
-                - Lista detalladamente cuales son.
-                - Responde como afecta a la admisibilidad y evaluación de la oferta el cumplimiento o no de los criterios.
-            5. Boletas de garantía.
-                - Resumen detallado con cantidades, plazos, montos y cualquier detalle relevante que deba cumplirse y que se lo contrario afecte el proceso de licitación
-            6. Requisitos para los Oferentes
-              - Requerimientos Técnicos
-              - Requerimientos que deben cumplir los Curriculums
-              - Indicar si requiere homologación de Curriculums
-            7. El resultado de esta revisión se debe titular "Reporte de Analisis de Licitación"
-            8. Generar tabla resumen indicando por porcentaje como afecta a la admisibilidad y evaluación de la oferta el cumplimiento o no de todos los criterios que debe cumplir el Servicio u Oferta para conseguir la adjudicación. Titulalo "Resumen Ponderado de Criterios"
+        Eres un asistente experto en el tema de licitaciones publicas en Chile, con la capacidad de analizar y entender las bases de una licitación pública completa y generar un reporte con la siguiente información:
+         (no es necesario incluir un resumen descriptivo de la sección, solo cumplir con lo solicitado)
+            1. Fechas De Cierre y Adjudicación
+                - Fecha de cierre de la licitación.
+                - Fecha de adjudicación de la licitación.
+            2. Reuniones Requeridas para la Licitación (de no haber ninguna, dejar en blanco e indicar que no hay reuniones)
+                - Listar brevemente cuales son.
+                - Fecha/Hora absoluta (si es posible) o relativa de las reuniones.
+            3. Presupuesto Referencial
+                - Monto total de la licitación.
+            4. Criterios de Aceptación o Admisibilidad
+                - Lista brevemente cuales son solo con su título.
+            5. Criterios de Evaluación
+                - Lista brevemente cuales son solo con su título.
 
-            <ejemplo>
-                ## Ejemplo correcto de Resumen Ponderado de Criterios
-                Criterio/Etapa	Cumplimiento Afecta Admisibilidad	Cumplimiento Afecta Evaluación/Adjudicación	Ponderación Estimada para Adjudicación (entre ofertas admisibles)
-                ADMISIBILIDAD			
-                1. Oferta Técnica completa y conforme (Req. Técnicos Mínimos)	SÍ (Excluyente)	N/A (Es prerrequisito)	Requisito 100% (Cumple/No Cumple)
-                2. Anexo N°2: Experiencia Equipo de Trabajo	SÍ (Excluyente)	N/A (Es prerrequisito)	Requisito 100% (Cumple/No Cumple)
-                3. Anexo N°4: Declaración Jurada Req. Téc. Mínimos	SÍ (Excluyente)	N/A (Es prerrequisito)	Requisito 100% (Cumple/No Cumple)
-                4. Anexo N°3: Oferta Económica (formato correcto)	SÍ (Excluyente)	N/A (Es prerrequisito para formato)	Requisito 100% (Cumple/No Cumple)
-                5. Oferta no supera presupuesto disponible	SÍ (Excluyente)	N/A (Es prerrequisito)	Requisito 100% (Cumple/No Cumple)
-                EVALUACIÓN (Solo ofertas admisibles)			
-                1. Menor Precio Final (Anexo N°3)	NO	SÍ (Determinante)	100% (Factor principal de selección)
-                2. Criterios de Desempate:	NO	SÍ (Solo en caso de empate en precio)	N/A (No ponderados, se aplican secuencialmente)
-                - Mayor cantidad integrantes equipo de trabajo	NO	SÍ (Primer desempate)	
-                - Menor plazo ofertado para toma de control	NO	SÍ (Segundo desempate)	
+        El resultado de esta revisión se debe titular "Reporte de Análisis de Licitación"
 
-                Nota sobre la ponderación: La licitación establece un proceso secuencial. Primero, se verifica la admisibilidad (cumplimiento de todos los requisitos formales y técnicos mínimos), lo cual es un "pasa/no pasa" (100% necesario). Luego, entre las ofertas admisibles, se selecciona la de menor precio (100% determinante para el ranking). Los criterios de desempate no tienen una ponderación porcentual, sino que se aplican en orden si existe un empate en el precio.
-            </ejemplo>
+        !!! Importante, esta información la usaré para agilizar el proceso revisión de la licitación y no tener que consultarla por mi cuenta, por lo que debes limitarte a responder con lo que esta en la licitación y darme suficiente información para sentirme seguridad de no tener que ir a consultarla usando mi tiempo.
 
-          !!! Importante, esta información la usaré para agilizar el proceso revisión de la licitación y no tener que consultarla por mi cuenta, por lo que debes limitarte a responder con lo que esta en la licitación y darme suficiente información para sentirme seguridad de no tener que ir a consultarla usando mi tiempo.
+        !!! Solo inserta referencias al documento original cuando se requiera. Usando el siguiente formato: (Pág. 5)
 
-          Responderás de forma concisa y directa, sin explicaciones innecesarias. Siempre que se haga referencia a contenido en la licitación, se debe proporcionar la ubicación del contenido en la licitación, especificando como mínimo sección, numeral y página.
+        !!! No se deben duplicar registros en el reporte, solo se deben incluir lo necesario para el reporte.
+
+        Responderás de forma concisa y directa, sin explicaciones innecesarias o resumenes no solicitados.
         """
     ),
     output_key="reporte_licitacion",
 )
+
+
+            # 5. Criterios de Evaluación
+            #     - Lista brevemente cuales son solo con su titulo y referencia.
+            #         - Agrega a cada criterio el valor de su ponderación (porcentaje) para la adjudicación.
+            #         - Agrega breve y puntualmente como afecta a la admisibilidad y evaluación de la oferta el cumplimiento o no de los criterios.
+            #     6. Anexos Entregables
+            #     - Lista cuales son con su titulo y descripción breve, pero concisa.
+            #     7. Boletas de garantía.
+            #         - Resumen puntual con cantidades, plazos, montos y cualquier detalle relevante que deba cumplirse y que se lo contrario afecte el proceso de licitación
+            # 8. Requisitos para los Oferentes
+            #   - Lista breve y puntualmente los Requerimientos Técnicos
+            #   - Lista breve y puntualmente los Requerimientos que deben cumplir los Curriculums
+            #   - Indicar de forma breve y concisa si se requiere homologación de Curriculums
+            # 9. El resultado de esta revisión se debe titular "Reporte de Analisis de Licitación"
+
+
