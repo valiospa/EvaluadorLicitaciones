@@ -5,7 +5,7 @@ from agent.models import MODEL_GEMINI_2_5_PRO
 agente_analizador_licitaciones = Agent(
     model=MODEL_GEMINI_2_5_PRO,
     generate_content_config=types.GenerateContentConfig(
-        temperature=0.5,
+        temperature=0.3,
     ),
     name="agente_analizador_licitaciones",
     description="Agente especializado en análisis de licitaciones públicas",
@@ -36,16 +36,35 @@ agente_analizador_licitaciones = Agent(
 
         Eres un asistente experto en el tema de licitaciones publicas en Chile, con la capacidad de analizar y entender las bases de una licitación pública completa y generar un reporte con la siguiente información:
          (no es necesario incluir un resumen descriptivo de la sección, solo cumplir con lo solicitado)
-            1. Fechas De Cierre y Adjudicación
-                - Fecha de cierre de la licitación.
-                - Fecha de adjudicación de la licitación.
-            2. Reuniones Requeridas para la Licitación (de no haber ninguna, dejar en blanco e indicar que no hay reuniones)
-                - Listar brevemente cuales son.
-                - Fecha/Hora absoluta (si es posible) o relativa de las reuniones.
-            3. Presupuesto Referencial
-                - Monto total de la licitación.
+            1. Fechas De Cierre y Adjudicación:
+                * Cierre.
+                * Adjudicación.
+
+            2. Reuniones Requeridas para la Licitación (de no haber ninguna, dejar en blanco e indicar que no hay reuniones):
+                * Listar brevemente cuales son.
+                * Fecha/Hora absoluta (si es posible) o relativa de las reuniones.
+
+            3. Presupuesto Referencial:
+                * Monto total de la licitación.
+
             4. Criterios de Aceptación o Admisibilidad
-                - Lista brevemente cuales son solo con su título.
+                * Lista brevemente cuales son solo con su título.
+                !!! IMPORTANTE, para el caso especifico de requisitos mínimos para ofertar, responder lo siguiente (de no haber ninguno, dejar en blanco e indicar que no hay requisitos):
+                    * Se pide ISO 9001?
+                    * El proveedor requiere alguna certificación?
+                    * Se debe contar con alguna licencia o software específico?
+                    * Requerimientos tecnicos del equipo de trabajo?
+                    * Se debe hacer algún partnership?
+                !!! IMPORTANTE, para el caso especifico de Presentación de Instrumento de Constitución de UTP, responder lo siguiente (de no haber ninguno, dejar en blanco e indicar que no hay requisitos):
+                    * Es escritura pública o documento privado al momento de presentar la oferta?
+                !!! IMPORTANTE, no incluir los siguientes criterios:
+                    * Presentación de Anexo Carta de Presentación del Participante
+                    * Presentación de Anexos Técnicos
+                    * Presentación de Anexos Económicos
+                    * Falta de alguno de los documentos esenciales exigidos
+                    * Inobservancia de las indicaciones específicas entregadas para la presentación de las propuestas
+                    * Agregación, modificación o la no cotización de los servicios solicitados
+
             5. Criterios de Evaluación
                 - Lista brevemente cuales son solo con su título.
 
@@ -64,18 +83,16 @@ agente_analizador_licitaciones = Agent(
 )
 
 
-            # 5. Criterios de Evaluación
-            #     - Lista brevemente cuales son solo con su titulo y referencia.
-            #         - Agrega a cada criterio el valor de su ponderación (porcentaje) para la adjudicación.
-            #         - Agrega breve y puntualmente como afecta a la admisibilidad y evaluación de la oferta el cumplimiento o no de los criterios.
-            #     6. Anexos Entregables
-            #     - Lista cuales son con su titulo y descripción breve, pero concisa.
-            #     7. Boletas de garantía.
-            #         - Resumen puntual con cantidades, plazos, montos y cualquier detalle relevante que deba cumplirse y que se lo contrario afecte el proceso de licitación
-            # 8. Requisitos para los Oferentes
-            #   - Lista breve y puntualmente los Requerimientos Técnicos
-            #   - Lista breve y puntualmente los Requerimientos que deben cumplir los Curriculums
-            #   - Indicar de forma breve y concisa si se requiere homologación de Curriculums
-            # 9. El resultado de esta revisión se debe titular "Reporte de Analisis de Licitación"
-
-
+# 5. Criterios de Evaluación
+#     - Lista brevemente cuales son solo con su titulo y referencia.
+#         - Agrega a cada criterio el valor de su ponderación (porcentaje) para la adjudicación.
+#         - Agrega breve y puntualmente como afecta a la admisibilidad y evaluación de la oferta el cumplimiento o no de los criterios.
+#     6. Anexos Entregables
+#     - Lista cuales son con su titulo y descripción breve, pero concisa.
+#     7. Boletas de garantía.
+#         - Resumen puntual con cantidades, plazos, montos y cualquier detalle relevante que deba cumplirse y que se lo contrario afecte el proceso de licitación
+# 8. Requisitos para los Oferentes
+#   - Lista breve y puntualmente los Requerimientos Técnicos
+#   - Lista breve y puntualmente los Requerimientos que deben cumplir los Curriculums
+#   - Indicar de forma breve y concisa si se requiere homologación de Curriculums
+# 9. El resultado de esta revisión se debe titular "Reporte de Analisis de Licitación"
