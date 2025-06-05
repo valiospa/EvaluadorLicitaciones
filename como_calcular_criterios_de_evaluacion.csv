@@ -1,0 +1,15 @@
+Criterio de Evaluación;Observaciones - Cálculo o Valor;Puntaje Valio
+Experiencia Rubro, cantidad de proyectos realizados en el rubro, etc;Cálculo: Se deben consultar desde la tabla `experiencias` en la base de datos, todas las experiencias que coincidan con los requerimientos tecnicos de la oferta y tiempo mínimo de experiencia (si se menciona), se deben sumar e indicar cuantos proyectos se encontraron en la base de experiencias. e.g., 10 o más proyectos (JAVA, desarrollo, antigüedad 48 meses, y duracion 6 meses, superior a un monto);Si hay experiencia, entonces 100, sino 0
+PT- Servicios adicionales;Valor: Técnico - Se debe presentar en propuesta técnica;100
+PT- Indicadores de calidad;Valor: Técnico - Se debe presentar en propuesta técnica;100
+PT- Entregables;Valor: Técnico - Se debe presentar en propuesta técnica;100
+PT- Cronograma de trabajo;Valor: Técnico - Se debe presentar en propuesta técnica;100
+Certificaciones del oferente;Valor: No tenemos poner 0;0
+Caracteristicas adicionales ET;Valor: Técnico - Se debe presentar en propuesta técnica;100
+% equipo con certificaciones;Valor: Técnico - Se debe presentar en propuesta técnica;100
+SLA 1era respuesta;Valor: Técnico - Se debe presentar en propuesta técnica;100
+SLA on.Site;Valor: Técnico - Se debe presentar en propuesta técnica;100
+Presentacion antecedentes;Valor: Administrativo - 100%;100
+Programa integridad;Valor: Administrativo - 100%;100
+Sello mujer, discapcidad, medioambiente;Valor: No tenemos poner 0;0
+Cualquier otro;Valor: Técnico - Se debe presentar en propuesta técnica;100
