@@ -1,7 +1,6 @@
 from google.adk.agents import Agent
 from google.genai import types
 from agent.models import MODEL_GEMINI_2_5_PRO
-from agent.tools.consultar_experiencias_valio import consultar_experiencias
 
 agente_analizador_licitaciones = Agent(
     model=MODEL_GEMINI_2_5_PRO,
@@ -9,7 +8,6 @@ agente_analizador_licitaciones = Agent(
         temperature=0.1,
         top_p=0.5,
     ),
-    tools=[consultar_experiencias],
     name="agente_analizador_licitaciones",
     description="Agente especializado en análisis de licitaciones públicas",
     instruction=(
@@ -73,44 +71,17 @@ agente_analizador_licitaciones = Agent(
                     * Criterio de Evaluación
                     * Puntaje
                     * Ponderación
-                    * Nota de Cálculo (Solo incluir esta columna si aplica, sino excluirla de la tabla)
-
-            6. Evaluación de Oferta
-                * Genera una tabla con las siguientes columnas:
-                    * Criterio de Evaluación
-                    * Puntaje
-                    * Ponderación
-                    * Observaciones
-                    * Puntaje Valio
-
+                    * Cálculo de Nota
+                        - Cada valor para esta columna deberá ser un resumen practico y conciso acerca de como calcular la nota, en ocasiones será necesario usar la metodología de evaluación que se mencione en la licitación
 
         <importante>
-            * Es importante, no dejar entradas abiertas en el listado de criterios de admisibilidad
+            * No dejar entradas abiertas en el listado de criterios de admisibilidad
                 - Como en el siguiente caso:
                     No hacer esto ⬇️...
                     * Cumplimiento de todos los requisitos técnicos esenciales establecidos en las bases.
                     Hacer esto ⬇️...
                     * Cumplimiento de todos los requisitos tecnicos esenciales establecidos en las bases.
                         - Listado breve con sus títulos de los de requisitos tecnicos esenciales en las bases.
-
-            Como asignar Observaciones en criterios de Evaluación y como calcular puntaje Valio?
-            ```csv
-            Criterio de Evaluación;Observaciones - Cálculo/Valor;Puntaje Valio
-            Experiencia Rubro, cantidad de proyectos realizados en el rubro, etc;Cálculo: Consultar base de experiencias, todas las experiencias que coincidan con los requerimientos tecnicos de la oferta y tiempo mínimo de experiencia (si se menciona), se deben sumar e indicar cuantos proyectos se encontraron en la base de experiencias. e.g., 10 o más proyectos (JAVA, desarrollo, antigüedad 48 meses, y duracion 6 meses, superior a un monto);Si hay experiencia, entonces 100, sino 0
-            PT- Servicios adicionales;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            PT- Indicadores de calidad;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            PT- Entregables;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            PT- Cronograma de trabajo;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            Certificaciones del oferente;Valor: No tenemos poner 0;0
-            Caracteristicas adicionales ET;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            % equipo con certificaciones;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            SLA 1era respuesta;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            SLA on.Site;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            Presentacion antecedentes;Valor: Administrativo - 100%;100
-            Programa integridad;Valor: Administrativo - 100%;100
-            Sello mujer, discapcidad, medioambiente;Valor: No tenemos poner 0;0
-            Cualquier otro;Valor: Técnico - Se debe presentar en propuesta técnica;100
-            ```
 
             * La información de la licitación se encuentra en el siguiente documento:
 
@@ -120,8 +91,6 @@ agente_analizador_licitaciones = Agent(
 
             * No se deben duplicar registros entre las secciones del reporte.
         </importante>
-
-        El resultado de esta revisión se debe titular "Reporte de Análisis de Licitación"
 
         Debes responder usando la siguiente plantilla:
 
@@ -138,13 +107,12 @@ agente_analizador_licitaciones = Agent(
 
         ### 5. Criterios de Evaluación
 
-        ### 6. Evaluación de Oferta
         </plantilla>
 
         Responderás de forma concisa y directa, sin explicaciones innecesarias o resumenes no solicitados.
         """
     ),
-    output_key="reporte_licitacion",
+    output_key="analisis_licitacion",
 )
 
 

@@ -14,7 +14,7 @@ agente_generador_formularios = Agent(
     # after_tool_callback=load_artifacts,
     instruction=(
         """
-      {reporte_licitacion}
+      {analisis_licitacion}
 
       Eres un agente especializado en la generación de los formularios en versión editable con Markdown extraidos a partir de la licitación.
 
