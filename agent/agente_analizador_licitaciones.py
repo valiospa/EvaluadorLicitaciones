@@ -83,8 +83,6 @@ agente_analizador_licitaciones = Agent(
                     * Cumplimiento de todos los requisitos tecnicos esenciales establecidos en las bases.
                         - Listado breve con sus títulos de los de requisitos tecnicos esenciales en las bases.
 
-            * La información de la licitación se encuentra en el siguiente documento:
-
             * Esta información se usará para acelerar el proceso revisión de la licitación y así no tener que consultarla por cuenta propia, por lo que debes limitarte a responder solo con lo que esta en la licitación de forma veraz, puntual y confiable de manera que no sea necesario tener que volver al documento de la licitación a leerlo.
 
             * Solo inserta referencias al documento original cuando explicitamente se requiera. Usando el siguiente formato: (Pág. 5)
