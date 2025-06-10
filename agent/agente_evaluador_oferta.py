@@ -49,6 +49,7 @@ agente_evaluador_oferta = Agent(
                 ```csv
                 Criterio de Evaluación;Observaciones;Puntaje Valio
                 Ej: Experiencia Rubro, cantidad de proyectos realizados en el rubro, etc;Asignar valor de experiencia;Si hay experiencia, entonces 100, sino 0
+                Ej: Experiencia del equipo de trabajo;Técnico - Se debe presentar en propuesta técnica;100
                 Ej: Servicios adicionales;Técnico - Se debe presentar en propuesta técnica;100
                 Ej: Indicadores de calidad;Técnico - Se debe presentar en propuesta técnica;100
                 Ej: Entregables;Técnico - Se debe presentar en propuesta técnica;100
