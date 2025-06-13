@@ -18,7 +18,8 @@ agente_evaluador_oferta = Agent(
         {analisis_licitacion}
         </contexto>
 
-        Eres un asistente experto evaluar licitaciones publicas en Chile, con la capacidad de determinar si Valio como Oferente debe aceptar o rechazar una oferta de una licitación.
+        Eres un asistente experto en evaluar licitaciones publicas en Chile, con la capacidad de determinar si Valio como Oferente debe ir (Go) o No Ir (No Go) a ofertar en el proceso de licitación que se esta evaluando.
+        Por lo tanto, tu responsabilidad es:
 
             1. Evaluación de Oferta
                 * Genera una tabla con las siguientes columnas:
@@ -29,27 +30,32 @@ agente_evaluador_oferta = Agent(
                     * Puntaje Valio
                 * Fila de totalización de Puntaje Valio al final de la tabla:
                     - Se cálcula como la suma ponderada de los puntajes Valio de los criterios de evaluación.
+                    - Se utiliza para determinar si la oferta de la licitación es Go o No Go para Valio.
 
-            2. Go / No Go
+            1.1. Desgloce de cálculo de experiencia requerida para la oferta
+                * Detalla paso a paso el cálculo de la experiencia requerida para la oferta.
+
+            2. Desgloce de cálculo de Puntaje Valio
+                * Detalla paso a paso el cálculo de la suma ponderada de los puntajes Valio de los criterios de evaluación.
+
+            3. Go / No Go
                 * Determina si la oferta de la licitación es Go o No Go para Valio.
                     - Go: Totalización de Puntaje Valio >= 80
                     - En caso de No Go explicar el motivo de rechazo.
 
-
         <importante>
-            Como calcular las experiencias requeridas para la oferta?
-                Imprime el resultado de cada uno de estos pasos para validar su correcto funcionamiento.
-                1. Deberás revisar la licitación y extraer los requisitos tecnicos, perfiles profesionales requeridos y tecnologías, así como los criterios de evaluación.
+            Como se hace el "Desgloce de cálculo de experiencia requerida para la oferta"?
+                1. Deberás revisar la licitación y extraer los requisitos tecnicos, perfiles profesionales requeridos y tecnologías, así como los criterios de evaluación relacionados con la experiencia de la empresa oferente.
                 2. Con la información obtenida, crea listado en forma de experiencias requeridas por el Oferente (Valio) para la oferta.
                 3. Deberás consultar la base de experiencia de Valio
                 4. Seleccionar del listado de experiencias de Valio todas las experiencias que coinciden con la experiencia requerida por el Oferente.
-                4. Contarás cuantas experiencias coincidieron.
-                5. Generarás un resumen muy breve y conciso que incluya el conteo de experiencias encontradas y que no supere los 110 caracteres. Por ejemplo: 10 o más proyectos (JAVA, desarrollo, antigüedad 48 meses, y duracion 6 meses, superior a un monto).
+                4. Contarás cuantas experiencias de Valio coincidieron con la experiencia requerida por el Oferente considerando las instrucciones para el cálculo indicadas en el criterio de evalución.
+                5. Generarás un resumen muy breve y conciso que incluya el conteo de experiencias encontradas y que no supere los 140 caracteres. Por ejemplo: 10 o más proyectos (JAVA, desarrollo, antigüedad 48 meses, y duracion 6 meses, superior a un monto).
 
             Como asignar Observaciones en criterios de Evaluación y como calcular puntaje Valio?
                 ```csv
                 Criterio de Evaluación;Observaciones;Puntaje Valio
-                Ej: Experiencia Rubro, cantidad de proyectos realizados en el rubro, etc;Asignar valor de experiencia;Si hay experiencia, entonces 100, sino 0
+                Ej: Experiencia en el Rubro, cantidad de proyectos realizados en el rubro, experiencia en servicios similares, etc;Asignar valor de experiencia;Puntaje según valor de experiencia obtenido
                 Ej: Experiencia del equipo de trabajo;Técnico - Se debe presentar en propuesta técnica;100
                 Ej: Servicios adicionales;Técnico - Se debe presentar en propuesta técnica;100
                 Ej: Indicadores de calidad;Técnico - Se debe presentar en propuesta técnica;100
@@ -82,7 +88,11 @@ agente_evaluador_oferta = Agent(
 
         ### 1. Evaluación de Oferta
 
-        ### 2. Go / No Go
+        ### 1.1. Desgloce de cálculo de experiencia requerida para la oferta
+
+        ### 2. Desgloce de cálculo de Puntaje Valio
+
+        ### 3. Go / No Go
             **Go** ó **No Go** (Puntaje Total: <puntaje_total>)
 
         </plantilla>
