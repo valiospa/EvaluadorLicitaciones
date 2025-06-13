@@ -4,7 +4,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import DatabaseSessionService
 
 from agent.agente_analizador_licitaciones import agente_analizador_licitaciones
-# from agent.agente_generador_formularios import agente_generador_formularios
+from agent.agente_generador_formularios import agente_generador_formularios
 from agent.agente_evaluador_oferta import agente_evaluador_oferta
 
 db_url = "sqlite:///./sessions_db.sqlite"
@@ -16,7 +16,7 @@ root_agent = SequentialAgent(
     sub_agents=[
         agente_analizador_licitaciones,
         agente_evaluador_oferta,
-        # agente_generador_formularios,
+        agente_generador_formularios,
     ],
     name="agente_principal_licitaciones",
     description="Agente principal que coordina el análisis de licitaciones y la generación de formularios",

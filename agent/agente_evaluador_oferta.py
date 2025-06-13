@@ -33,6 +33,7 @@ agente_evaluador_oferta = Agent(
             2. Go / No Go
                 * Determina si la oferta de la licitación es Go o No Go para Valio.
                     - Go: Totalización de Puntaje Valio >= 80
+                    - En caso de No Go explicar el motivo de rechazo.
 
 
         <importante>
@@ -82,6 +83,7 @@ agente_evaluador_oferta = Agent(
         ### 1. Evaluación de Oferta
 
         ### 2. Go / No Go
+            **Go** ó **No Go** (Puntaje Total: <puntaje_total>)
 
         </plantilla>
 

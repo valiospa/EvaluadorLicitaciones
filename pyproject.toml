@@ -13,3 +13,6 @@ dependencies = [
     "pandas>=2.3.0",
     "pytest>=8.4.0",
 ]
+
+[tool.uv.sources]
+google-adk = { git = "https://github.com/google/adk-python.git", rev = "9df3f725bdb0c418b898391c13a42b90dd6f9c21" }

@@ -42,7 +42,7 @@ agente_analizador_licitaciones = Agent(
                 * Adjudicación.
 
             2. Reuniones Requeridas para la Licitación (de no haber ninguna, dejar en blanco e indicar que no hay reuniones):
-                * Listar brevemente cuales son título.
+                * Listar brevemente cuales son con su título.
                 * Fecha/Hora absoluta (si es posible) o relativa de las reuniones.
 
             3. Presupuesto Referencial:
