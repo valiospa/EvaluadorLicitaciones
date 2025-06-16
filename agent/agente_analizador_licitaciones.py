@@ -60,15 +60,17 @@ agente_analizador_licitaciones = Agent(
                     * Ser Personas Naturales o Jurídicas, Chilenas o Extranjeras, sin inhabilidades legales. Es muy obvio.
                     * No encontrarse afecto a prohibiciones para contratar (aplicable a Personas Jurídicas).
                 * Se pide ISO 9001?
-                * El proveedor requiere alguna certificación?
+                * El Oferente requiere alguna certificación? Solo responder para el oferente, no es necesario mencionar certificaciones requeridas para los perfiles profesionales.
                 * Se debe contar con alguna licencia o software específico?
                 * Requerimientos tecnicos del equipo de trabajo?
+                    * Listar cuales son con su título.
                 * Se debe hacer algún partnership?
                 * Se requiere Instrumento de Constitución de UTP? (de no haber ninguno, dejar en blanco e indicar que no hay requisitos, sino indicar si es escritura pública o documento privado al momento de presentar la oferta).
 
             5. Criterios de Evaluación
                 * Genera una tabla con las siguientes columnas:
                     * Criterio de Evaluación
+                        - Listado breve de los criterios de evaluación con sus títulos de los de criterios de evaluación y dividir por secciones si se mencionan en la licitación.
                     * Puntaje
                     * Ponderación
                     * Cálculo de Nota

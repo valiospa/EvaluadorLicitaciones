@@ -5,14 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "google-adk==1.1.1",
     "watchdog>=6.0.0",
     "python-docx>=0.8.11",
     "markdown>=3.5.2",
     "litellm>=1.68.1",
     "pandas>=2.3.0",
     "pytest>=8.4.0",
+    "google-adk>=1.3.0",
 ]
-
-[tool.uv.sources]
-google-adk = { git = "https://github.com/google/adk-python.git", rev = "9df3f725bdb0c418b898391c13a42b90dd6f9c21" }
