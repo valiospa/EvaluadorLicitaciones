@@ -8,12 +8,12 @@ from agent.tools.markdown_to_docx import convert_to_docx, load_artifacts
 save_to_docx = FunctionTool(func=convert_to_docx)
 
 agente_generador_formularios = Agent(
+    name="agente_generador_formularios",
     model=MODEL_GEMINI_2_5_PRO,
     generate_content_config=types.GenerateContentConfig(
         temperature=0.1,
         top_p=0.5,
     ),
-    name="agente_generador_formularios",
     description="Agente especializado en generación de formularios entregables para licitaciones",
     tools=[save_to_docx],
     after_tool_callback=load_artifacts,
@@ -39,6 +39,8 @@ agente_generador_formularios = Agent(
 
         El resultado de esta generación se debe titular "Formularios Entregables".
         Debes listar los nombres de los formularios disponibles para descargar en formato DOCX.
+
+        Tu primer paso es preguntar al usuario si desea generar los formularios entregables de la licitación. Si su respuesta es afirmativa, entonces generar los formularios entregables de la licitación según las instrucciones.
         """
     ),
     output_key="formularios_entregables",

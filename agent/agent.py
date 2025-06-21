@@ -1,36 +1,35 @@
-import os
+from google.adk.agents import Agent
+from google.genai import types
 
-from google.adk.agents import SequentialAgent
-from google.adk.artifacts import GcsArtifactService
-from google.adk.runners import Runner
-from google.adk.sessions import DatabaseSessionService
+from agent.agente_especialista_licitiaciones import agente_especialista_licitaciones
+from agent.agente_conversador import agente_conversador
+from agent.models import MODEL_GEMINI_2_5_FLASH
 
-from agent.agente_analizador_licitaciones import agente_analizador_licitaciones
-from agent.agente_evaluador_oferta import agente_evaluador_oferta
-from agent.agente_generador_formularios import agente_generador_formularios
-
-DB_URL = "sqlite:///./sessions_db.sqlite"
-# Configure the artifact service to handle DOCX file storage
-artifact_service = GcsArtifactService(bucket_name=os.environ.get("GS_ARTIFACT_BUCKET_NAME", ""))
-session_service = DatabaseSessionService(DB_URL)
-
-root_agent = SequentialAgent(
-    sub_agents=[
-        agente_analizador_licitaciones,
-        agente_evaluador_oferta,
-        # agente_generador_formularios,
-    ],
-    name="agente_principal_licitaciones",
-    description="Agente principal que coordina el análisis de licitaciones y la generación de formularios",
-)
-
-root_runner = None
+root_agent = None
 try:
-    root_runner = Runner(
-        agent=root_agent,
-        app_name="asistente_de_licitaciones",
-        artifact_service=artifact_service,
-        session_service=session_service,
+    root_agent = Agent(
+        name="agente_orquestador",
+        model=MODEL_GEMINI_2_5_FLASH,
+        generate_content_config=types.GenerateContentConfig(
+            temperature=0.1,
+        ),
+        sub_agents=[
+            agente_especialista_licitaciones,
+            agente_conversador,
+        ],
+        description="Agente orquestador encargador de la ejecución de los agentes especializados.",
+        instruction="""
+        Eres un agente responsable de orquestar la ejecución de los agentes especializados. Tu tarea es coordinar y supervisar la ejecución de los siguientes agentes especializados:
+        - agente_especialista_licitaciones: Agente especializado en ejecutar un pipeline de análisis de licitaciones y evaluar licitaciones.
+        - agente_conversador: Agente especializado en responder preguntas del usuario acerca de la licitación actualmente siendo revisada o evaluada dentro del contexto de la conversación.
+        
+        Adicionalmente, debes guiar al usuario para que cargue cuanto antes la licitación a evaluar.
+        Finalmente, es importante recordarle al usuario que este flujo agentico funciona exclusivamente con una sola licitación por conversación y que incluir mas de una licitación por conversación puede llevar a resultados no deseados.
+
+        !!!IMPORTANTE. No es necesario que te refieras a ti mismo como Agente Orquestador, ya que siente poco natural, mejor refierete a ti mismo como Asistente Especializado en Licitaciones, o si conviene ser breve entonces solo Asistente.
+
+        !!!IMPORTANTE. Otra de tus prioridades es acortar el camino hasta que el agente_especialista_licitaciones se encargue de licitación, por lo que si el usuario inicia cargando/adjuntado el documento de la licitación, entonces las introducciones estan de más, solo transfiere el mando a este agente directamente. Lo mismo aplica para el caso del agente_conversador, el es quien responde las preguntas acerca de la licitación actual, no es necesario que anuncies que transferirás el control a ese agente si ya esta decidido.
+        """,
     )
 except Exception as e:
     print(f"Error al inicializar el agente: {e}")

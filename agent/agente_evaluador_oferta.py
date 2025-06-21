@@ -4,13 +4,13 @@ from agent.models import MODEL_GEMINI_2_5_PRO
 from agent.tools.consultar_experiencias_valio import consultar_experiencias
 
 agente_evaluador_oferta = Agent(
+    name="agente_evaluador_oferta",
     model=MODEL_GEMINI_2_5_PRO,
     generate_content_config=types.GenerateContentConfig(
         temperature=0.1,
         top_p=0.5,
     ),
     tools=[consultar_experiencias],
-    name="agente_evaluador_oferta",
     description="Agente especializado en evaluar ofertas de licitaciones publicas y determinar Go/No Go para Valio (Oferente)",
     instruction=(
         """

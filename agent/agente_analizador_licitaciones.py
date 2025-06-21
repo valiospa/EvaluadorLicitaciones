@@ -3,12 +3,15 @@ from google.genai import types
 from agent.models import MODEL_GEMINI_2_5_PRO
 
 agente_analizador_licitaciones = Agent(
+    name="agente_analizador_licitaciones",
     model=MODEL_GEMINI_2_5_PRO,
     generate_content_config=types.GenerateContentConfig(
         temperature=0.1,
         top_p=0.5,
+        # thinking_config=types.ThinkingConfig(
+        #     thinking_budget=0,
+        # ),
     ),
-    name="agente_analizador_licitaciones",
     description="Agente especializado en análisis de licitaciones públicas",
     instruction=(
         """
