@@ -26,13 +26,14 @@ EXPOSE 8000
 # Create entrypoint script to generate agent/.env at runtime
 COPY agent/.env.example agent/.env.template
 COPY --chown=root:root agent /app/agent
+COPY .gcloud_service_account_key.json /secrets/gcloud_service_account_key.json
 RUN chmod +x /app/agent && \
     echo '#!/bin/sh' > /entrypoint.sh && \
     echo 'cp /app/agent/.env.template /app/agent/.env' >> /entrypoint.sh && \
     echo 'if [ -n "$GOOGLE_API_KEY" ]; then' >> /entrypoint.sh && \
     echo '  sed -i "s|^GOOGLE_API_KEY=.*|GOOGLE_API_KEY=$GOOGLE_API_KEY|" /app/agent/.env' >> /entrypoint.sh && \
     echo 'fi' >> /entrypoint.sh && \
-    echo 'exec uv run adk web --host 0.0.0.0 --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri="gs://$GS_ARTIFACT_BUCKET_NAME"' >> /entrypoint.sh && \
+    echo 'exec uv run adk web --host 0.0.0.0 --port $PORT --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri="gs://$GS_ARTIFACT_BUCKET_NAME"' >> /entrypoint.sh && \
     chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

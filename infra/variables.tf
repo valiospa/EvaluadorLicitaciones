@@ -1,0 +1,43 @@
+variable "project_id" {
+  description = "ID del proyecto de Google Cloud"
+  type        = string
+}
+
+variable "region" {
+  description = "Región de Google Cloud para los recursos principales"
+  type        = string
+  default     = "us-west1"
+}
+
+variable "zone" {
+  description = "Zona de Google Cloud para la VM"
+  type        = string
+  default     = "us-west1-a"
+}
+
+variable "machine_type" {
+  description = "Tipo de máquina para la instancia de Compute Engine"
+  type        = string
+  default     = "e2-medium"
+}
+
+variable "service_account_email" {
+  description = "Email de la service account con permisos adecuados"
+  type        = string
+}
+
+variable "artifact_registry_repo_name" {
+  description = "Nombre del repositorio de Artifact Registry para las imágenes Docker"
+  type        = string
+  default     = "asistente-licitaciones-repo"
+}
+
+variable "gs_artifact_bucket_name" {
+  description = "Nombre del bucket de Google Cloud Storage para artifacts"
+  type        = string
+}
+
+variable "google_api_key" {
+  description = "API Key de Google Gemini"
+  type        = string
+}

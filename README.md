@@ -33,18 +33,9 @@ docker build -t asistente_licitaciones_app .
 Debes generar una clave de Service Account en formato JSON siguiendo la documentación oficial de Google:
 - [Crear y administrar claves de cuentas de servicio](https://cloud.google.com/iam/docs/keys-create-delete)
 
-El archivo debe llamarse **`gcloud_service_account_key.json`** y debe ubicarse en la raíz del repositorio para facilitar su montaje en el contenedor.
+El archivo debe llamarse **`gcloud_service_account_key.json`** y debe ubicarse en la raíz del repositorio. Este archivo será copiado dentro de la imagen Docker en la ruta `/secrets/gcloud_service_account_key.json` durante el proceso de construcción.
 
-Ejemplo de cómo montar el archivo de credenciales:
-
-```bash
-docker run --rm -p 8000:8000 \
-  -e GS_ARTIFACT_BUCKET_NAME=bucket_para_archivos_de_artefactos \
-  -e GOOGLE_API_KEY=tu_api_key_de_google \
-  -e GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcloud_service_account_key.json \
-  -v $(pwd)/.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro \
-  asistente_licitaciones_app
-```
+> ⚠️ **Advertencia de seguridad:** Al versionar este archivo, cualquier persona con acceso al repositorio podrá autenticarse como esa Service Account. Úsalo solo en entornos controlados y nunca en repositorios públicos. Considera rotar la clave regularmente y restringir los permisos de la Service Account.
 
 ### 3. Acceso a la aplicación
 

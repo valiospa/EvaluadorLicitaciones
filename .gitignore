@@ -190,4 +190,4 @@ cython_debug/
 revisions_notes/
 
 # Google Cloud
-.gcloud_service_account_key.json
+# (El archivo .gcloud_service_account_key.json ahora debe ser versionado para el build de Docker)
