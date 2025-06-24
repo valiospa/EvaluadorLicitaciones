@@ -188,3 +188,6 @@ cython_debug/
 *.sqlite
 
 revisions_notes/
+
+# Google Cloud
+.gcloud_service_account_key.json

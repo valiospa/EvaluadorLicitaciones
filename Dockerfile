@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim
+
+# Install uv (modern Python package/dependency manager)
+RUN pip install --no-cache-dir uv
+
+# Set workdir
+WORKDIR /app
+
+# Copy dependency files first for better cache usage
+COPY pyproject.toml ./
+COPY uv.lock ./
+
+# Install dependencies using uv
+RUN uv pip install --system --no-deps .
+
+# Copy the rest of the application code
+COPY . .
+
+# Set environment variable for bucket name (can be overridden at runtime)
+ENV GS_ARTIFACT_BUCKET_NAME="your-bucket-name"
+
+# Expose port (the app runs on 8000)
+EXPOSE 8000
+
+# Create entrypoint script to generate agent/.env at runtime
+COPY agent/.env.example agent/.env.template
+COPY --chown=root:root agent /app/agent
+RUN chmod +x /app/agent && \
+    echo '#!/bin/sh' > /entrypoint.sh && \
+    echo 'cp /app/agent/.env.template /app/agent/.env' >> /entrypoint.sh && \
+    echo 'if [ -n "$GOOGLE_API_KEY" ]; then' >> /entrypoint.sh && \
+    echo '  sed -i "s|^GOOGLE_API_KEY=.*|GOOGLE_API_KEY=$GOOGLE_API_KEY|" /app/agent/.env' >> /entrypoint.sh && \
+    echo 'fi' >> /entrypoint.sh && \
+    echo 'exec uv run adk web --host 0.0.0.0 --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri="gs://$GS_ARTIFACT_BUCKET_NAME"' >> /entrypoint.sh && \
+    chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
