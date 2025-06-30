@@ -41,3 +41,27 @@ variable "google_api_key" {
   description = "API Key de Google Gemini"
   type        = string
 }
+
+variable "oauth2_proxy_client_id" {
+  description = "OAuth2 Proxy Google Client ID"
+  type        = string
+  default     = ""
+}
+
+variable "oauth2_proxy_client_secret" {
+  description = "OAuth2 Proxy Google Client Secret"
+  type        = string
+  default     = ""
+}
+
+variable "oauth2_proxy_cookie_secret" {
+  description = "OAuth2 Proxy Cookie Secret (32 bytes)"
+  type        = string
+  default     = ""
+}
+
+variable "oauth2_proxy_redirect_url" {
+  description = "OAuth2 Proxy Redirect URL"
+  type        = string
+  default     = "http://localhost:9000/oauth2/callback"
+}

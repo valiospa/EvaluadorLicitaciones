@@ -1,8 +1,8 @@
 terraform {
   required_version = ">= 1.4.0"
   backend "gcs" {
-    bucket  = "dev_asistente_licitaciones_tf_state"
-    prefix  = "terraform/state"
+    bucket = "dev_asistente_licitaciones_tf_state"
+    prefix = "terraform/state"
   }
   required_providers {
     google = {
@@ -36,7 +36,6 @@ resource "google_cloud_run_service" "app" {
   template {
     spec {
       containers {
-        # us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-app
         image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.artifact_registry_repo_name}/asistente-licitaciones-app:latest"
         env {
           name  = "GS_ARTIFACT_BUCKET_NAME"
@@ -50,8 +49,24 @@ resource "google_cloud_run_service" "app" {
           name  = "GOOGLE_APPLICATION_CREDENTIALS"
           value = "/secrets/gcloud_service_account_key.json"
         }
+        env {
+          name  = "OAUTH2_PROXY_CLIENT_ID"
+          value = var.oauth2_proxy_client_id
+        }
+        env {
+          name  = "OAUTH2_PROXY_CLIENT_SECRET"
+          value = var.oauth2_proxy_client_secret
+        }
+        env {
+          name  = "OAUTH2_PROXY_COOKIE_SECRET"
+          value = var.oauth2_proxy_cookie_secret
+        }
+        env {
+          name  = "OAUTH2_PROXY_REDIRECT_URL"
+          value = var.oauth2_proxy_redirect_url
+        }
         ports {
-          container_port = 8000
+          container_port = 9000
         }
         resources {
           limits = {
@@ -73,8 +88,8 @@ resource "google_cloud_run_service" "app" {
 }
 
 resource "google_cloud_run_service_iam_member" "public_invoker" {
-  location        = google_cloud_run_service.app.location
-  service         = google_cloud_run_service.app.name
-  role            = "roles/run.invoker"
-  member          = "allUsers"
+  location = google_cloud_run_service.app.location
+  service  = google_cloud_run_service.app.name
+  role     = "roles/run.invoker"
+  member   = "allUsers"
 }
