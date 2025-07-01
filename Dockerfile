@@ -71,7 +71,6 @@ RUN chmod +x /app/agent && \
     echo 'OAUTH2_PROXY_PID=$!' >> /entrypoint.sh && \
     echo 'tail -F /tmp/oauth2-proxy.log &' >> /entrypoint.sh && \
     echo 'OAUTH2_PROXY_LOG_PID=$!' >> /entrypoint.sh && \
-
     echo 'echo "[Entrypoint] Lanzando NGINX..."' >> /entrypoint.sh && \
     echo 'export PORT=${PORT:-9000}' >> /entrypoint.sh && \
     echo 'envsubst '\''$PORT'\'' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf' >> /entrypoint.sh && \
