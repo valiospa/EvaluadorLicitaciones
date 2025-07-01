@@ -14,6 +14,22 @@ uv run watchmedo auto-restart --patterns="agent/*.py" --recursive -- adk web --s
 
 Esta aplicación puede ser contenerizada y ejecutada fácilmente usando Docker. A continuación se detallan los pasos:
 
+---
+
+## Despliegue sin autenticación (modo "no_auth_agent")
+
+Si tienes problemas con la autenticación (por ejemplo, con oauth2-proxy o Google), puedes desplegar la aplicación sin ninguna capa de autenticación utilizando el archivo `Dockerfile.no_auth_agent` incluido en el proyecto.
+
+Para ello, simplemente construye y ejecuta la imagen usando ese Dockerfile:
+
+```bash
+docker build -f Dockerfile.no_auth_agent -t asistente-licitaciones-app:no-auth .
+docker run --rm -p 9000:9000 -e GOOGLE_API_KEY=TU_API_KEY -e GS_ARTIFACT_BUCKET_NAME=TU_BUCKET -e GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcloud_service_account_key.json -v $(pwd)/.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro asistente-licitaciones-app:no-auth
+```
+
+Esto iniciará la aplicación en el puerto 9000, sin ningún proxy ni autenticación adicional.
+
+
 ### 1. Construir la imagen
 
 Desde la raíz del proyecto, ejecuta:
