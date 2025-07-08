@@ -32,7 +32,7 @@ EXPOSE 8000
 # Prepare agent environment
 COPY --chown=root:root agent /app/agent
 # COPY agent/env.example /app/agent/env.template
-# COPY .gcloud_service_account_key.json /secrets/gcloud_service_account_key.json
+COPY .gcloud_service_account_key.json /secrets/gcloud_service_account_key.json
 
 RUN chmod +x /app/agent && \
     echo '#!/bin/bash' > /entrypoint.sh && \

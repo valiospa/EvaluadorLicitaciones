@@ -1,0 +1,11 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args:
+  - 'build'
+  - '--tag'
+  - 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-nginx:latest'
+  - '--file'
+  - 'nginx.Dockerfile'
+  - '.'
+images:
+- 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-nginx:latest'

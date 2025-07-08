@@ -65,3 +65,21 @@ variable "oauth2_proxy_redirect_url" {
   type        = string
   default     = "http://localhost:9000/oauth2/callback"
 }
+
+variable "oauth2_proxy_email_domains" {
+  description = "Dominios de correo electrónico autorizados por OAuth2 Proxy (separados por coma o '*' para todos)"
+  type        = string
+  default     = "*"
+}
+
+variable "nginx_image_name" {
+  description = "Nombre de la imagen Docker para Nginx en Artifact Registry"
+  type        = string
+  default     = "asistente-licitaciones-nginx"
+}
+
+variable "oauth2_proxy_image_name" {
+  description = "Nombre de la imagen Docker para OAuth2 Proxy en Artifact Registry"
+  type        = string
+  default     = "asistente-licitaciones-oauth2-proxy"
+}

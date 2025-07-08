@@ -31,4 +31,3 @@ htmlcov/
 *.tgz
 *.tar
 *.ipynb_checkpoints/
-.gcloud_service_account_key.json

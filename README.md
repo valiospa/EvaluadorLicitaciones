@@ -1,100 +1,134 @@
 # Asistente de Licitaciones
 
-Este proyecto utiliza [uv](https://github.com/encode/uv) como framework para construir una API con FastAPI.
+Este documento describe la arquitectura y los procesos de desarrollo y despliegue para la aplicación "Asistente de Licitaciones".
 
-## Desarrollo
+## 1. Arquitectura de Despliegue en Cloud Run
 
-Para ejecutar el proyecto localmente, se debe ejecutar el siguiente comando:
+La aplicación se despliega en Google Cloud Run como un servicio multi-contenedor gestionado por Terraform. Esta arquitectura consta de tres componentes principales:
 
-```bash
-uv run watchmedo auto-restart --patterns="agent/*.py" --recursive -- adk web --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri=gs://<GS_ARTIFACT_BUCKET_NAME>
-```
+1. **`app`**: El contenedor principal de la aplicación backend (Python/FastAPI).
+2. **`oauth2-proxy`**: Gestiona la autenticación y autorización a través de Google OAuth2, protegiendo los endpoints sensibles.
+3. **`nginx`**: Actúa como un reverse proxy. Es el único punto de entrada público y dirige el tráfico a la `app` o al `oauth2-proxy` según la ruta solicitada.
 
-## Uso con Docker
-
-Esta aplicación puede ser contenerizada y ejecutada fácilmente usando Docker. A continuación se detallan los pasos:
+La infraestructura como código (IaC) se encuentra en el directorio `infra/` y utiliza Terraform para provisionar todos los recursos de GCP.
 
 ---
 
-## Despliegue sin autenticación (modo "no_auth_agent")
+## 2. Despliegue en Producción (Google Cloud Run)
 
-Si tienes problemas con la autenticación (por ejemplo, con oauth2-proxy o Google), puedes desplegar la aplicación sin ninguna capa de autenticación utilizando el archivo `Dockerfile.no_auth_agent` incluido en el proyecto.
+Siga estos pasos para un despliegue completo desde cero o para realizar actualizaciones.
 
-Para ello, simplemente construye y ejecuta la imagen usando ese Dockerfile:
+### 2.1. Prerrequisitos
 
-```bash
-docker build -f Dockerfile.no_auth_agent -t asistente-licitaciones-app:no-auth .
-docker run --rm -p 9000:9000 -e GOOGLE_API_KEY=TU_API_KEY -e GS_ARTIFACT_BUCKET_NAME=TU_BUCKET -e GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcloud_service_account_key.json -v $(pwd)/.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro asistente-licitaciones-app:no-auth
-```
+- [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) (`gcloud`) instalado y autenticado.
+- [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) instalado.
+- Permisos de IAM adecuados en su cuenta de GCP para gestionar Artifact Registry, Cloud Build y Cloud Run.
 
-Esto iniciará la aplicación en el puerto 9000, sin ningún proxy ni autenticación adicional.
+### 2.2. Despliegue Inicial (Desde Cero)
 
+#### Paso 1: Configurar el Proyecto de GCP
 
-### 1. Construir la imagen
-
-Desde la raíz del proyecto, ejecuta:
+Asegúrese de que `gcloud` esté apuntando al proyecto correcto:
 
 ```bash
-docker build -t asistente_licitaciones_app .
+gcloud config set project gen-lang-client-0911044727
 ```
 
-### 2. Variables y credenciales necesarias
+#### Paso 2: Construir y Subir las Imágenes Docker
 
-- **GS_ARTIFACT_BUCKET_NAME**: Nombre del bucket de Google Cloud Storage a utilizar.
-- **GOOGLE_API_KEY**: Tu API Key de Google Gemini.
-- **GOOGLE_APPLICATION_CREDENTIALS**: Ruta al archivo de credenciales de Service Account de Google Cloud (formato JSON). Este archivo debe montarse como volumen seguro en el contenedor.
+Es **CRUCIAL** construir las imágenes a través de Cloud Build para evitar errores de arquitectura de CPU (`exec format error`), especialmente si se desarrolla en una máquina con chip ARM (como un Mac M1/M2/M3).
 
-#### Archivo de credenciales de Google Cloud
+Ejecute los siguientes comandos desde la raíz del proyecto para construir cada imagen:
 
-Debes generar una clave de Service Account en formato JSON siguiendo la documentación oficial de Google:
-- [Crear y administrar claves de cuentas de servicio](https://cloud.google.com/iam/docs/keys-create-delete)
-
-El archivo debe llamarse **`gcloud_service_account_key.json`** y debe ubicarse en la raíz del repositorio. Este archivo será copiado dentro de la imagen Docker en la ruta `/secrets/gcloud_service_account_key.json` durante el proceso de construcción.
-
-> ⚠️ **Advertencia de seguridad:** Al versionar este archivo, cualquier persona con acceso al repositorio podrá autenticarse como esa Service Account. Úsalo solo en entornos controlados y nunca en repositorios públicos. Considera rotar la clave regularmente y restringir los permisos de la Service Account.
-
-### 3. Acceso a la aplicación
-
-Una vez iniciado el contenedor, la aplicación estará disponible en:
-
-```
-http://localhost:8000
-```
-
-Puedes acceder a las rutas de la API o la interfaz de usuario según la configuración de tu proyecto.
-
-### 4. Notas adicionales
-
-- El archivo `agent/.env` se genera automáticamente en el contenedor a partir de la plantilla `agent/.env.example`, inyectando el valor de `GOOGLE_API_KEY`.
-- El contenedor requiere acceso a internet para instalar dependencias y acceder a los servicios de Google Cloud.
-- Para entornos de producción, asegúrate de manejar las credenciales de forma segura y nunca incluirlas directamente en la imagen Docker.
-
-## Troubleshooting (Solución de Problemas)
-
-### El contenedor no expone el puerto 8000
-Asegúrate de que la imagen esté usando el parámetro `--host 0.0.0.0` en el comando de inicio (esto ya está configurado en el Dockerfile). Accede a la app desde http://localhost:8000.
-
-### El valor de la variable de entorno no se expande correctamente
-Si ves errores relacionados con el nombre del bucket o variables vacías, verifica que estés pasando las variables de entorno correctamente en el comando `docker run`.
-
-### Problemas de autenticación con Google Cloud
-- Verifica que el archivo de credenciales esté en la ruta correcta y que la variable `GOOGLE_APPLICATION_CREDENTIALS` apunte a `/secrets/gcloud_service_account_key.json` dentro del contenedor.
-- El archivo debe montarse como volumen de solo lectura (`:ro`).
-
-### El contenedor no inicia o el puerto está ocupado
-Puede haber otro proceso usando el puerto 8000. Libera el puerto o usa otro puerto en el comando `docker run` (por ejemplo, `-p 8080:8000`).
-
-### Ver logs del contenedor
-Para ver los logs y diagnosticar problemas de arranque o ejecución:
 ```bash
-docker logs <container_id>
-```
-O si ejecutas el contenedor en modo interactivo:
-```bash
-docker run --rm -it ... asistente_licitaciones_app
+# 1. Construir la imagen de la aplicación principal
+gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.app.yaml .
+
+# 2. Construir la imagen de oauth2-proxy (garantiza la arquitectura AMD64 correcta)
+gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.oauth2-proxy.yaml .
+
+# 3. Construir la imagen de Nginx
+gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.nginx.yaml .
 ```
 
-### Otros problemas
-- Verifica que tienes acceso a internet desde el contenedor.
-- Asegúrate de tener la versión correcta de Docker instalada.
-- Si modificas el Dockerfile o dependencias, reconstruye la imagen antes de volver a ejecutar el contenedor.
+#### Paso 3: Desplegar la Infraestructura con Terraform
+
+Una vez que las imágenes están en Artifact Registry, despliegue el servicio:
+
+1. Navegue al directorio de infraestructura:
+
+   ```bash
+   cd infra
+   ```
+
+2. Inicialice Terraform (solo la primera vez):
+
+   ```bash
+   terraform init
+   ```
+
+3. Aplique la configuración para crear los recursos:
+
+   ```bash
+   terraform apply -auto-approve
+   ```
+
+Terraform provisionará el servicio de Cloud Run y mostrará la URL final en la salida.
+
+### 2.3. Mantenimiento y Actualizaciones Incrementales
+
+- **Si modifica el código de la aplicación (`app`):**
+  1. Reconstruya y suba únicamente la imagen de la `app` con `gcloud builds submit --config cloudbuild.app.yaml .`
+  2. Vuelva a ejecutar `terraform apply -auto-approve` en el directorio `infra`.
+
+- **Si modifica la configuración de Nginx (`nginx.conf`):**
+  1. Reconstruya y suba únicamente la imagen de `nginx` con `gcloud builds submit --config cloudbuild.nginx.yaml .`
+  2. Vuelva a ejecutar `terraform apply -auto-approve`.
+
+- **Si modifica la infraestructura de Terraform (`infra/*.tf`):**
+  1. Simplemente ejecute `terraform apply -auto-approve`.
+
+### 2.4. Destruir el Entorno
+
+Para eliminar todos los recursos creados por Terraform y evitar costes:
+
+```bash
+cd infra
+terraform destroy -auto-approve
+```
+
+> **Nota**: Esto no eliminará las imágenes de Docker de Artifact Registry.
+
+---
+
+## 3. Desarrollo Local
+
+Para desarrollo y pruebas locales, puede usar `uv` o `docker-compose`.
+
+### 3.1. Usando `uv` (Recomendado para desarrollo rápido)
+
+```bash
+# Instalar dependencias
+uv pip install -r requirements.txt
+
+# Ejecutar con auto-reload
+uv run watchmedo auto-restart --patterns="agent/*.py" --recursive -- adk web --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri=gs://<GS_ARTIFACT_BUCKET_NAME>
+```
+
+### 3.2. Usando `docker-compose`
+
+El archivo `docker-compose.yml` simula el entorno de producción de Cloud Run.
+
+1. **Construir las imágenes localmente:**
+
+   ```bash
+   docker-compose build
+   ```
+
+2. **Iniciar los servicios:**
+
+   ```bash
+   docker-compose up
+   ```
+
+La aplicación estará disponible en `<http://localhost:9000>`.
