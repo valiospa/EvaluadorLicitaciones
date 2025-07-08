@@ -2,6 +2,7 @@ steps:
 - name: 'gcr.io/cloud-builders/docker'
   args:
   - 'build'
+  - '--platform=linux/amd64'
   - '--tag'
   - 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-nginx:latest'
   - '--file'

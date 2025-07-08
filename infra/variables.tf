@@ -83,3 +83,8 @@ variable "oauth2_proxy_image_name" {
   type        = string
   default     = "asistente-licitaciones-oauth2-proxy"
 }
+
+variable "public_host" {
+  description = "Host público de Cloud Run para redirecciones correctas"
+  type        = string
+}

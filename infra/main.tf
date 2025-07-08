@@ -54,6 +54,14 @@ resource "google_cloud_run_v2_service" "app" {
         name  = "OAUTH2_PROXY_HOST"
         value = "localhost"
       }
+      env {
+        name  = "PUBLIC_HOST"
+        value = var.public_host
+      }
+      env {
+        name  = "PUBLIC_SCHEME"
+        value = "https"
+      }
       resources {
         limits = {
           cpu    = "1000m"

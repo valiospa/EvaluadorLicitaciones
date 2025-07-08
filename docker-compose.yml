@@ -32,6 +32,8 @@ services:
       - PORT=9000
       - APP_HOST=app
       - OAUTH2_PROXY_HOST=oauth2-proxy
+      - PUBLIC_HOST=localhost
+      - PUBLIC_SCHEME=http
     ports:
       - "9000:9000"
     depends_on:
