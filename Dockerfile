@@ -42,7 +42,10 @@ RUN chmod +x /app/agent && \
     echo '  sed -i "s|^GOOGLE_API_KEY=.*|GOOGLE_API_KEY=$GOOGLE_API_KEY|" /app/agent/.env' >> /entrypoint.sh && \
     echo 'fi' >> /entrypoint.sh && \
     echo 'echo "[Entrypoint] Lanzando backend Python..."' >> /entrypoint.sh && \
-    echo 'uv run adk web --host 0.0.0.0 --port 8000 --session_service_uri=sqlite:///sessions_db.sqlite --artifact_service_uri="gs://$GS_ARTIFACT_BUCKET_NAME"' >> /entrypoint.sh && \
+    echo 'uv run adk web --host 0.0.0.0 --port 8000 \
+    --session_service_uri="agentengine://$VERTEXAI_AGENT_ENGINE_RESOURCE_ID" \
+    --memory_service_uri="agentengine://$VERTEXAI_AGENT_ENGINE_RESOURCE_ID"  \
+    --artifact_service_uri="gs://$GS_ARTIFACT_BUCKET_NAME"' >> /entrypoint.sh && \
     chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

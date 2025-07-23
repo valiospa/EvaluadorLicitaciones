@@ -26,6 +26,12 @@ resource "google_artifact_registry_repository" "docker_repo" {
   format        = "DOCKER"
 }
 
+resource "google_storage_bucket" "vertexai_staging_bucket" {
+  project  = var.project_id
+  name     = "${var.project_id}-vertexai-staging"
+  location = var.region
+}
+
 # Servicio de Cloud Run con 3 contenedores
 resource "google_cloud_run_v2_service" "app" {
   name                = "asistente-licitaciones-app"
@@ -91,6 +97,22 @@ resource "google_cloud_run_v2_service" "app" {
         name  = "PORT"
         value = "8000"
       }
+      env {
+        name  = "VERTEXAI_AGENT_ENGINE_RESOURCE_ID"
+        value = var.vertexai_agent_engine_resource_id
+      }
+      env {
+        name  = "GOOGLE_CLOUD_AGENT_ENGINE_ID"
+        value = var.vertexai_agent_engine_resource_id
+      }
+      env {
+        name  = "GOOGLE_CLOUD_PROJECT"
+        value = var.project_id
+      }
+      env {
+        name  = "GOOGLE_CLOUD_LOCATION"
+        value = var.region
+      }
       resources {
         limits = {
           cpu    = "2000m"
@@ -101,7 +123,7 @@ resource "google_cloud_run_v2_service" "app" {
         initial_delay_seconds = 20
         timeout_seconds       = 5
         period_seconds        = 10
-        failure_threshold     = 5
+        failure_threshold     = 10
         http_get {
           path = "/"
           port = 8000

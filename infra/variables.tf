@@ -37,6 +37,11 @@ variable "gs_artifact_bucket_name" {
   type        = string
 }
 
+variable "vertexai_agent_engine_resource_id" {
+  description = "ID del recurso de Vertex AI Engine Agent"
+  type        = string
+}
+
 variable "google_api_key" {
   description = "API Key de Google Gemini"
   type        = string

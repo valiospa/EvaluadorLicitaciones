@@ -10,9 +10,11 @@ services:
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
       - GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcloud_service_account_key.json
       - PORT=8000
+      - VERTEXAI_AGENT_ENGINE_RESOURCE_ID=${VERTEXAI_AGENT_ENGINE_RESOURCE_ID}
+      - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
+      - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
     volumes:
       - ./agent:/app/agent
-      - ./sessions_db.sqlite:/app/sessions_db.sqlite
       - ./.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/dev-ui/"]
@@ -32,7 +34,7 @@ services:
       - PORT=9000
       - APP_HOST=app
       - OAUTH2_PROXY_HOST=oauth2-proxy
-      - PUBLIC_HOST=localhost
+      - PUBLIC_HOST=localhost:9000
       - PUBLIC_SCHEME=http
     ports:
       - "9000:9000"
