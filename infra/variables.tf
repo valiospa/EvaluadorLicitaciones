@@ -9,18 +9,6 @@ variable "region" {
   default     = "us-west1"
 }
 
-variable "zone" {
-  description = "Zona de Google Cloud para la VM"
-  type        = string
-  default     = "us-west1-a"
-}
-
-variable "machine_type" {
-  description = "Tipo de máquina para la instancia de Compute Engine"
-  type        = string
-  default     = "e2-medium"
-}
-
 variable "service_account_email" {
   description = "Email de la service account con permisos adecuados"
   type        = string
