@@ -34,59 +34,41 @@ Asegúrese de que `gcloud` esté apuntando al proyecto correcto:
 gcloud config set project gen-lang-client-0911044727
 ```
 
-#### Paso 2: Construir y Subir las Imágenes Docker
+#### Paso 2: Desplegar Infraestructura y Aplicación
 
-Es **CRUCIAL** construir las imágenes a través de Cloud Build para evitar errores de arquitectura de CPU (`exec format error`), especialmente si se desarrolla en una máquina con chip ARM (como un Mac M1/M2/M3).
-
-Ejecute los siguientes comandos desde la raíz del proyecto para construir cada imagen:
+Desde la raíz del proyecto, ejecute:
 
 ```bash
-# 1. Construir la imagen de la aplicación principal
-gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.app.yaml .
-
-# 2. Construir la imagen de oauth2-proxy (garantiza la arquitectura AMD64 correcta)
-gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.oauth2-proxy.yaml .
-
-# 3. Construir la imagen de Nginx
-gcloud builds submit --project=gen-lang-client-0911044727 --config cloudbuild.nginx.yaml .
+make deployall
 ```
 
-#### Paso 3: Desplegar la Infraestructura con Terraform
+Este comando:
+1. Aplica la configuración de Terraform para crear la infraestructura
+2. Construye y sube las imágenes Docker usando Cloud Build
+3. Despliega el servicio en Cloud Run
 
-Una vez que las imágenes están en Artifact Registry, despliegue el servicio:
+### 2.3. Actualizaciones Incrementales
 
-1. Navegue al directorio de infraestructura:
+Para actualizar solo la aplicación sin cambiar la infraestructura:
 
-   ```bash
-   cd infra
-   ```
+```bash
+make updateapp
+```
 
-2. Inicialice Terraform (solo la primera vez):
+Para aplicar solo cambios de infraestructura:
 
-   ```bash
-   terraform init
-   ```
+```bash
+make tfapply
+```
 
-3. Aplique la configuración para crear los recursos:
+### 2.4. Comandos Disponibles
 
-   ```bash
-   terraform apply -auto-approve
-   ```
+Todos los comandos están disponibles en el `Makefile`:
 
-Terraform provisionará el servicio de Cloud Run y mostrará la URL final en la salida.
-
-### 2.3. Mantenimiento y Actualizaciones Incrementales
-
-- **Si modifica el código de la aplicación (`app`):**
-  1. Reconstruya y suba únicamente la imagen de la `app` con `gcloud builds submit --config cloudbuild.app.yaml .`
-  2. Vuelva a ejecutar `terraform apply -auto-approve` en el directorio `infra`.
-
-- **Si modifica la configuración de Nginx (`nginx.conf`):**
-  1. Reconstruya y suba únicamente la imagen de `nginx` con `gcloud builds submit --config cloudbuild.nginx.yaml .`
-  2. Vuelva a ejecutar `terraform apply -auto-approve`.
-
-- **Si modifica la infraestructura de Terraform (`infra/*.tf`):**
-  1. Simplemente ejecute `terraform apply -auto-approve`.
+- `make help` - Muestra la ayuda con todos los comandos disponibles
+- `make tfapply` - Aplica solo los cambios de Terraform
+- `make deployall` - Despliega infraestructura y aplicación completa
+- `make updateapp` - Actualiza solo la aplicación
 
 ### 2.4. Destruir el Entorno
 

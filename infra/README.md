@@ -1,38 +1,61 @@
 # Infraestructura para despliegue en Google Cloud
 
-Este módulo contiene la configuración de Terraform para desplegar la aplicación Dockerizada en una instancia de Google Compute Engine (VPS), la cual ejecutará el contenedor mediante Docker.
+Este módulo contiene la configuración de Terraform para desplegar la aplicación como un servicio multi-contenedor en Google Cloud Run.
 
 ## Estado remoto
 El estado de Terraform se almacena en el bucket: `dev_asistente_licitaciones_tf_state`.
 
+## Arquitectura
+La aplicación se despliega como un servicio de Cloud Run con tres contenedores:
+- **app**: Contenedor principal de la aplicación Python
+- **oauth2-proxy**: Gestiona autenticación y autorización
+- **nginx**: Reverse proxy y punto de entrada
+
 ## Archivos principales
-- `main.tf`: Recursos principales de GCP y lógica de despliegue.
-- `variables.tf`: Variables requeridas para personalizar el despliegue.
-- `startup.sh`: Script de inicio que instala Docker y deja comandos de ejemplo para clonar, construir y ejecutar el contenedor.
+- `main.tf`: Recursos principales de GCP y lógica de despliegue
+- `variables.tf`: Variables requeridas para personalizar el despliegue
+- `outputs.tf`: Salidas útiles del despliegue
 
-## Pasos generales
-1. Crea el bucket de estado si no existe: `dev_asistente_licitaciones_tf_state`.
-2. Personaliza las variables necesarias en un archivo `terraform.tfvars` o expórtalas como variables de entorno.
-3. **Ejecuta Terraform primero para crear el repositorio de Artifact Registry:**
-   ```bash
-   terraform init
-   terraform apply
-   ```
-   Esto creará el repositorio `asistente-licitaciones-repo` en tu proyecto y región.
-4. **Luego construye y sube la imagen Docker a Artifact Registry usando Cloud Build:**
-   ```bash
-   gcloud builds submit \
-     --project=tu-project-id \
-     --tag REGION-docker.pkg.dev/tu-project-id/asistente-licitaciones-repo/asistente-licitaciones-app:latest .
-   ```
-   - Reemplaza `tu-project-id` por el ID de tu proyecto de Google Cloud (ejemplo: `mi-proyecto-12345`).
-   - Reemplaza `REGION` por la región configurada (ejemplo: `us-west1`).
-   - Debes tener permisos de Cloud Build y Artifact Registry, y la API `cloudbuild.googleapis.com` habilitada.
+## Prerrequisitos
+1. Tener configurado el proyecto de GCP: `gcloud config set project gen-lang-client-0911044727`
+2. Tener habilitadas las APIs necesarias:
+   - `cloudbuild.googleapis.com`
+   - `run.googleapis.com`
+   - `artifactregistry.googleapis.com`
 
-5. Si necesitas actualizar la imagen, repite solo el paso 4.
+## Despliegue
 
-## Notas
-- Ya no es necesario el script `startup.sh`.
-- Asegúrate de que la service account tenga permisos suficientes sobre Artifact Registry y Cloud Run.
-- Si recibes errores de permisos, revisa que estés autenticado con una cuenta que tenga los roles adecuados y el proyecto correcto.
-- Para producción, protege el acceso a las credenciales y nunca subas secretos a repositorios públicos.
+### Desde la raíz del proyecto:
+```bash
+# Desplegar infraestructura y aplicación
+make deployall
+
+# Solo aplicar cambios de infraestructura
+make tfapply
+```
+
+### Desde el directorio infra:
+```bash
+# Inicializar Terraform (solo primera vez)
+terraform init
+
+# Aplicar configuración
+terraform apply -auto-approve
+```
+
+## Actualización de imágenes
+Las imágenes Docker se construyen automáticamente mediante Cloud Build cuando se ejecuta:
+- `make updateapp` desde la raíz del proyecto
+- `gcloud builds submit --config cloudbuild.[app|nginx|oauth2-proxy].yaml` para construcción individual
+
+## Variables de configuración
+Las variables se pueden definir en `terraform.tfvars` o como variables de entorno:
+- `project_id`: ID del proyecto de GCP
+- `region`: Región de GCP (por defecto: us-west1)
+- `vertexai_agent_engine_resource_id`: ID del agent engine
+- `gs_artifact_bucket_name`: Nombre del bucket para artefactos
+
+## Notas de seguridad
+- Asegúrate de que la service account tenga permisos suficientes
+- Las credenciales se gestionan mediante service account keys montadas como secretos
+- Para producción, considera usar Secret Manager en lugar de archivos de credenciales
