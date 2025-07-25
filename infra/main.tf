@@ -74,6 +74,16 @@ resource "google_cloud_run_v2_service" "app" {
           memory = "512Mi"
         }
       }
+      startup_probe {
+        initial_delay_seconds = 30
+        timeout_seconds       = 5
+        period_seconds        = 10
+        failure_threshold     = 10
+        http_get {
+          path = "/health"
+          port = 9000
+        }
+      }
       depends_on = ["app", "oauth2-proxy"]
     }
 
@@ -88,6 +98,10 @@ resource "google_cloud_run_v2_service" "app" {
       env {
         name  = "GOOGLE_API_KEY"
         value = var.google_api_key
+      }
+      env {
+        name  = "GOOGLE_GENAI_USE_VERTEXAI"
+        value = "TRUE"
       }
       env {
         name  = "GOOGLE_APPLICATION_CREDENTIALS"
@@ -125,7 +139,7 @@ resource "google_cloud_run_v2_service" "app" {
         period_seconds        = 10
         failure_threshold     = 10
         http_get {
-          path = "/"
+          path = "/dev-ui"
           port = 8000
         }
       }

@@ -8,13 +8,14 @@ services:
     environment:
       - GS_ARTIFACT_BUCKET_NAME=${GS_ARTIFACT_BUCKET_NAME}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GOOGLE_GENAI_USE_VERTEXAI=TRUE
       - GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcloud_service_account_key.json
       - PORT=8000
       - VERTEXAI_AGENT_ENGINE_RESOURCE_ID=${VERTEXAI_AGENT_ENGINE_RESOURCE_ID}
       - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
       - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
     volumes:
-      - ./agent:/app/agent
+      # - ./agent:/app/agent
       - ./.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/dev-ui/"]
