@@ -31,3 +31,4 @@ htmlcov/
 *.tgz
 *.tar
 *.ipynb_checkpoints/
+revisions_notes/

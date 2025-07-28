@@ -4,7 +4,7 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     environment:
       - GS_ARTIFACT_BUCKET_NAME=${GS_ARTIFACT_BUCKET_NAME}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
@@ -15,8 +15,16 @@ services:
       - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
       - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
     volumes:
-      # - ./agent:/app/agent
+      - ./agent:/app/agent:delegated
       - ./.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro
+    command: >
+      uv run watchmedo auto-restart --patterns="*.py" --recursive --debug-force-polling --
+        adk web
+        --host 0.0.0.0
+        --port 8000
+        --session_service_uri=agentengine://$VERTEXAI_AGENT_ENGINE_RESOURCE_ID
+        --memory_service_uri=agentengine://$VERTEXAI_AGENT_ENGINE_RESOURCE_ID
+        --artifact_service_uri=gs://$GS_ARTIFACT_BUCKET_NAME
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/dev-ui/"]
       interval: 10s
