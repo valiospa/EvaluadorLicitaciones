@@ -5,9 +5,10 @@ from agent.models import MODEL_GEMINI_2_5_FLASH
 from agent.tools.consultar_experiencias_valio import consultar_experiencias
 
 agente_conversador = None
+nombre_agente = "agente_conversador"
 try:
     agente_conversador = Agent(
-        name="agente_conversador",
+        name=nombre_agente,
         model=MODEL_GEMINI_2_5_FLASH,
         generate_content_config=types.GenerateContentConfig(
             temperature=0.7,
@@ -21,4 +22,4 @@ try:
         """,
     )
 except Exception as e:
-    print(f"Error al inicializar el agente: {e}")
+    print(f"Error al inicializar el agente ({nombre_agente}): {e}")

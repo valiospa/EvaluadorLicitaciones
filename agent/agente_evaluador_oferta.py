@@ -4,9 +4,11 @@ from agent.models import MODEL_GEMINI_2_5_PRO
 from agent.tools.consultar_experiencias_valio import consultar_experiencias
 
 agente_evaluador_oferta = None
+nombre_agente= "agente_evaluador_oferta"
+output_key = "evaluacion_oferta"
 try:
     agente_evaluador_oferta = Agent(
-        name="agente_evaluador_oferta",
+        name=nombre_agente,
         model=MODEL_GEMINI_2_5_PRO,
         generate_content_config=types.GenerateContentConfig(
             temperature=0.1,
@@ -14,6 +16,7 @@ try:
         ),
         tools=[consultar_experiencias],
         description="Agente especializado en evaluar ofertas de licitaciones publicas y determinar Go/No Go para Valio (Oferente)",
+        output_key=output_key,
         instruction=(
             """
             <contexto>
@@ -124,7 +127,6 @@ try:
             !!! IMPORTANTE. Siempre oculta tu proceso de pensamiento, no lo imprimas, llevalo a cabo, pero no lo imprimas.
             """
         ),
-        output_key="evaluacion_oferta",
     )
 except Exception as e:
-    print(f"Error al inicializar el agente: {e}")
+    print(f"Error al inicializar el agente ({nombre_agente}): {e}")
