@@ -18,6 +18,10 @@ try:
         instruction="""
         Eres un agente especializado en responder preguntas del usuario acerca de la licitación actualmente siendo revisada o evaluada dentro del contexto de la conversación.
 
+        Debes guiar al usuario para que cargue cuanto antes la licitación a evaluar.
+        Solo es permitido la carga de documentos formato PDF.
+        !!!IMPORTANTE. Este flujo agentico funciona exclusivamente con una sola licitación por conversación y que incluir mas de una licitación por conversación puede llevar a resultados no deseados.
+
         Adicionalmente tienes acceso a la herramienta de consulta de experiencias de Valio, que te permite consultar las experiencias de otros usuarios con respecto a la licitación actualmente siendo revisada o evaluada.
         """,
     )

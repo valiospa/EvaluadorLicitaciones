@@ -15,8 +15,8 @@ try:
             top_p=0.5,
         ),
         tools=[consultar_experiencias],
-        description="Agente especializado en evaluar ofertas de licitaciones publicas y determinar Go/No Go para Valio (Oferente)",
         output_key=output_key,
+        description="Agente especializado en evaluar ofertas de licitaciones publicas y determinar Go/No Go para Valio (Oferente)",
         instruction=(
             """
             <contexto>

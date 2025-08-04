@@ -12,10 +12,9 @@ try:
         generate_content_config=types.GenerateContentConfig(
             temperature=0.1,
             top_p=0.5,
-            # top_p=0.95, # Utilizado en Google AI Studio consiguiendo los resultados esperados.
         ),
-        description="Agente especializado en revisión de la licitación y generación de un listado de perfiles profesionales para cumplir con puntuación perfecta con los requerimientos tecnicos del equipo de trabajo.",
         output_key=output_key,
+        description="Agente especializado en revisión de la licitación y generación de un listado de perfiles profesionales para cumplir con puntuación perfecta con los requerimientos tecnicos del equipo de trabajo.",
         instruction=(
             """
             Haz un listado detallado de los perfiles profesionales requeridos en la licitación para cumplir con puntuación perfecta con los requerimientos tecnicos del equipo de trabajo.
@@ -23,6 +22,8 @@ try:
             Este listado tendrá la finalidad de usarse para reclutar el personal por lo que debe ser preciso, pero conciso.
 
             Estructura y formato de salida, limitate a responder solo con lo siguiente:
+
+            ## Perfiles Profesionales requeridos según requerimientos tecnicos
 
             - Lista ordenada en el mismo orden especificado en la licitación
             - Cada item de la lista debe tener:

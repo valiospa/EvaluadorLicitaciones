@@ -13,8 +13,8 @@ try:
             temperature=0.1,
             top_p=0.5,
         ),
-        description="Agente especializado en análisis de licitaciones públicas",
         output_key=output_key,
+        description="Agente especializado en análisis de licitaciones públicas",
         instruction=(
             """
             <contexto>

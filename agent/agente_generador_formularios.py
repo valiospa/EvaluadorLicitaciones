@@ -18,8 +18,8 @@ try:
             temperature=0.1,
             top_p=0.5,
         ),
-        description="Agente especializado en generación de formularios entregables para licitaciones",
         output_key=output_key,
+        description="Agente especializado en generación de formularios entregables para licitaciones",
         tools=[save_to_docx],
         after_tool_callback=load_artifacts,
         instruction=(

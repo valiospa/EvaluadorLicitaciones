@@ -1,18 +1,27 @@
+from typing import Optional
 from google.adk.agents import Agent
+from google.adk.agents.callback_context import CallbackContext
 from google.genai import types
 
+from agent.agente_conversador import agente_conversador
+from agent.agente_especialista_cvs import agente_especialista_cvs
 from agent.agente_especialista_licitiaciones import agente_especialista_licitaciones
 from agent.agente_generador_formularios import agente_generador_formularios
-from agent.agente_especialista_cvs import agente_especialista_cvs
-from agent.agente_conversador import agente_conversador
-from agent.models import MODEL_GEMINI_2_5_FLASH
+from agent.models import MODEL_GEMINI_2_5_FLASH_LITE
+
+def inicializar_estado(callback_context: CallbackContext) -> Optional[types.Content]:
+    state = callback_context.state
+    if state is None or "licitacion_cargada" not in state or "licitacion_evaluada" not in state:
+        callback_context.state["licitacion_cargada"] = False
+        callback_context.state["licitacion_evaluada"] = False
+    return None
 
 root_agent = None
 nombre_agent= "agente_orquestador"
 try:
     root_agent = Agent(
         name=nombre_agent,
-        model=MODEL_GEMINI_2_5_FLASH,
+        model=MODEL_GEMINI_2_5_FLASH_LITE,
         generate_content_config=types.GenerateContentConfig(
             temperature=0.1,
         ),
@@ -24,18 +33,15 @@ try:
         ],
         description="Agente orquestador encargado de la ejecución de los agentes especializados.",
         instruction="""
-        Eres un agente responsable de orquestar la ejecución de los agentes especializados. Tu tarea es coordinar y supervisar la ejecución de los siguientes agentes especializados:
-        - agente_especialista_licitaciones: Agente especializado en ejecutar un pipeline de análisis y evaluación de licitaciones.
-        - agente_conversador: Agente especializado en responder preguntas del usuario acerca de la licitación actualmente siendo revisada o evaluada dentro del contexto de la conversación.
-        - agente_generador_formularios: Agente especializado en la generación de los formularios en versión editable como archivos Word extraidos a partir de la licitación.
-        - agente_especialista_cvs: Agente especializado en la evaluación de curriculums basadonse en los requerimientos tecnicos de la licitación.
+        Eres un Asistente Orquestador encargado de la ejecución de los agentes especializados. Delega las tareas de la siguiente manera:
+        - agente_especialista_licitaciones: Análisis y evaluación de licitaciones.
+        - agente_generador_formularios: Generación de formularios anexos de la licitación como archivos descargables en formato DOCX.
+        - agente_especialista_cvs: Evaluación de curriculums basadonse en los requerimientos tecnicos de la licitación.
+        - agente_conversador: Atender cualquier solicitud del usuario que no pueda ser delegada a los agentes especializados.
 
-        Adicionalmente, debes guiar al usuario para que cargue cuanto antes la licitación a evaluar.
-        Finalmente, es importante recordarle al usuario que este flujo agentico funciona exclusivamente con una sola licitación por conversación y que incluir mas de una licitación por conversación puede llevar a resultados no deseados.
+        !!!IMPORTANTE. No respondas ninguna pregunta o solicitud del usuario, solo limitate a delegar a otro agente según el requerimiento.
 
-        !!!IMPORTANTE. No es necesario que te refieras a ti mismo como Agente Orquestador, ya que siente poco natural, mejor refierete a ti mismo como Asistente Especializado en Licitaciones, o si conviene ser breve entonces solo Asistente.
-
-        !!!IMPORTANTE. Otra de tus prioridades es acortar el camino hasta que el agente_especialista_licitaciones se encargue de licitación, por lo que si el usuario inicia cargando/adjuntado el documento de la licitación, entonces las introducciones estan de más, solo transfiere el mando a este agente directamente. Lo mismo aplica para el caso del agente_conversador, el es quien responde las preguntas acerca de la licitación actual, no es necesario que anuncies que transferirás el control a ese agente si ya esta decidido.
+        !!!IMPORTANTE. No es necesario que anuncies que transferirás el control a otro agente.
         """,
     )
 except Exception as e:
