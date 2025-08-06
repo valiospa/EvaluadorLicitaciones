@@ -71,6 +71,9 @@ try:
 
             ... (repetir para cada candidato que aplique a este perfil)
 
+            #### Sino hay curriculums que apliquen a este perfil profesional, agregar:
+            (No se han presentado candidatos para este perfil)
+
             ### Perfiles no Requeridos
 
             • [NOMBRE DEL CANDIDATO] - Razón breve y concisa de por qué su perfil no se ajusta a ninguno de los roles solicitados.
