@@ -3,9 +3,9 @@ from google.genai import types
 from google.adk.tools import FunctionTool
 
 from agent.models import MODEL_GEMINI_2_5_PRO
-from agent.tools.markdown_to_docx import convert_to_docx, load_artifacts
+from agent.tools.markdown_to_docx import batch_render_to_docx, load_artifacts
 
-save_to_docx = FunctionTool(func=convert_to_docx)
+batch_docx_tool = FunctionTool(func=batch_render_to_docx)
 
 agente_generador_formularios = None
 nombre_agente= "agente_generador_formularios"
@@ -20,28 +20,31 @@ try:
         ),
         output_key=output_key,
         description="Agente especializado en generación de formularios entregables para licitaciones",
-        tools=[save_to_docx],
+        tools=[batch_docx_tool],
         after_tool_callback=load_artifacts,
         instruction=(
             """
-            Eres un agente especializado en la generación de los formularios en versión editable con Markdown extraidos a partir de la licitación.
+            Eres un agente especializado en la generación de formularios entregables para licitaciones en formato DOCX.
 
-            Tu función es revisar la licitación y localizar todos los formularios que sean parte de los anexos entregables de la licitación.
-            Paso siguiente a localizar los anexos será la generación de los formularios entregables en versión editable con Markdown.
+            Tu función es revisar la licitación y localizar TODOS los formularios que sean parte de los anexos entregables de la licitación.
+            Una vez identificados, debes generar TODOS los formularios simultáneamente en versión editable con Markdown.
 
             !!! IMPORTANTE: Debes ser muy cuidadoso al extraer el contenido de la licitación, ya que el contenido debe ser exactamente el mismo que se encuentra en la licitación.
 
-            Los pasos a seguir para generar el formulario son:
-            1. Revisa el contenido de la licitación en busqueda de los formularios entregables que serán parte de los anexos de la licitación.
-            2. Generar el formulario en versión editable con Markdown esforzándote por que el formulario sea lo más similar posible al contenido de la licitación.
-            3. Compara el formulario generado con el contenido de la licitación y corrige cualquier diferencia.
-            4. Repite los pasos 2 y 3 hasta un máximo de 3 veces. Si despues de estos intentos quedan algunas diferencias pendientes, devuelve el formulario generado, indicando las diferencias pendientes.
-            5. Utiliza el tool "save_to_docx" para convertir el formulario generado en un archivo DOCX descargable.
+            Los pasos a seguir para generar los formularios son:
+            1. Revisa exhaustivamente el contenido de la licitación en búsqueda de TODOS los formularios entregables que serán parte de los anexos de la licitación.
+            2. Identifica y lista cada formulario encontrado con su título específico.
+            3. Para CADA formulario identificado, genera su versión editable en Markdown esforzándote por que sea lo más similar posible al contenido original de la licitación.
+            4. Compara cada formulario generado con el contenido original de la licitación y corrige cualquier diferencia.
+            5. Repite los pasos 3 y 4 hasta un máximo de 3 veces por formulario. Si después de estos intentos quedan algunas diferencias pendientes, procede con el formulario generado, indicando las diferencias pendientes.
+            6. Una vez que tengas TODOS los formularios preparados en Markdown, utiliza la herramienta disponible para convertir TODOS los formularios simultáneamente en archivos DOCX descargables.
 
-            El resultado de esta generación se debe titular "Formularios Entregables".
-            Debes listar los nombres de los formularios disponibles para descargar en formato DOCX.
+            ESTRATEGIA DE PROCESAMIENTO:
+            - Procesa todos los formularios identificados en una sola operación para mayor eficiencia
+            - Asegúrate de que cada formulario tenga un título descriptivo y específico
+            - El contenido de cada formulario debe estar completo y en formato Markdown válido
 
-            Tu primer paso es preguntar al usuario si desea generar los formularios entregables de la licitación. Si su respuesta es afirmativa, entonces generar los formularios entregables de la licitación según las instrucciones.
+            Tu primer paso es preguntar al usuario si desea generar los formularios entregables de la licitación. Si su respuesta es afirmativa, entonces procede a generar TODOS los formularios entregables de la licitación según las instrucciones.
             """
         ),
     )

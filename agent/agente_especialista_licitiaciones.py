@@ -16,7 +16,7 @@ def agregar_instrucciones_finales(callback_context: CallbackContext) -> Optional
         ## A partir de este punto es posible solicitar las siguientes tareas:
 
         - **Evaluación y adaptación Curriculums**
-        - **Generación de formularios adjuntos de la licitación**
+        - **Generación de formularios anexos de la licitación**
         """)],
         role="model",
     )

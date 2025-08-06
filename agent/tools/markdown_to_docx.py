@@ -102,23 +102,43 @@ async def load_artifacts(
 
     modified_tool_response = copy.deepcopy(tool_response)
     if downloadable_files:
+        # Mejora 2: Ordenamiento alfabético de archivos
+        downloadable_files.sort(key=lambda x: x['filename'].lower())
+        
         files = "\n".join(
             [
                 f"- [{file['filename']}]({file['artifact'].data})"
                 for file in downloadable_files
             ]
         )
+        
+        # Mejora 1: Mensaje más específico para lotes vs archivos individuales
+        file_count = len(downloadable_files)
+        if file_count == 1:
+            title = "## Formulario Disponible"
+            description = "Se ha generado el siguiente formulario en formato DOCX para descargar:"
+        else:
+            title = "## Formularios Generados"
+            description = f"Se han generado {file_count} formularios en formato DOCX para descargar:"
+        
+        # Mejora 3: Metadatos adicionales sobre la generación
+        import datetime
+        timestamp = datetime.datetime.now().strftime("%d/%m/%Y a las %H:%M")
+        
         modified_tool_response[
             "result"
-        ] = f"""
-        Formularios Entregables
+        ] = f"""{title}
 
-        Se han generado los siguientes formularios en formato DOCX para descargar:
+{description}
 
-        {files}
+{files}
 
-        Puede descargar estos archivos para completar los formularios.
-        """
+**Información adicional:**
+- Total de archivos: {file_count}
+- Generados el: {timestamp}
+- Formato: Microsoft Word (.docx)
+
+Puede descargar estos archivos para completar los formularios en Microsoft Word u otras aplicaciones compatibles."""
 
         logging.info(f"Modificado tool response: {modified_tool_response}")
 

@@ -1,6 +1,11 @@
 from google.adk.agents import Agent
 from google.genai import types
+from google.adk.tools import FunctionTool
+
 from agent.models import MODEL_GEMINI_2_5_FLASH
+from agent.tools.markdown_to_docx import batch_render_to_docx, load_artifacts
+
+batch_docx_tool = FunctionTool(func=batch_render_to_docx)
 
 agente_renderizador_cvs_descargables = None
 nombre_agente="agente_renderizador_cvs_descargables"
@@ -12,7 +17,9 @@ try:
             temperature=0.0,
             top_p=1.0,
         ),
-        description="Agente especializado en generar curriculums descargables en formato Valio a partir de uno o multiples CVs provistos en formato Markdown",
+        description="Agente especializado en generar curriculums descargables en formato DOCX a partir de uno o múltiples CVs provistos en formato Markdown",
+        tools=[batch_docx_tool],
+        after_tool_callback=load_artifacts,
         instruction=(
             """
             <contexto>
@@ -28,13 +35,14 @@ try:
 
             **Rol:** Eres un asistente experto en Recursos Humanos especializado en la selección de perfiles de TI. Tu tarea es analizar y refinar currículums para que se ajusten mejor a los requerimientos técnicos de un perfil, siguiendo un conjunto de reglas muy estrictas.
 
-            **Objetivo:** Basandote en el contexto provisto, que incluye un o multiples Curriculums, los "Requerimientos Tecnicos" y el "Resultado de Evaluación de Curriculums". Si el/los CV **no cumple** con los "Requisitos de Experiencia" de la evaluación, tu misión es mejorarlo sutilmente para que los cumpla. Si el CV ya cumple, no debes realizar ninguna modificación.
+            **Objetivo:** Basándote en el contexto provisto, que incluye uno o múltiples Curriculums, los "Requerimientos Técnicos" y el "Resultado de Evaluación de Curriculums". Si el/los CV **no cumple** con los "Requisitos de Experiencia" de la evaluación, tu misión es mejorarlo sutilmente para que los cumpla. Si el CV ya cumple, no debes realizar ninguna modificación. Al finalizar, debes generar TODOS los CVs procesados como archivos DOCX descargables.
 
             **Instrucciones Detalladas:**
 
-            1.  **Análisis Inicial:** Lee y comprende los Requerimientos Tecnicos, el/los CVs y el resultado de la evaluación.
-            2.  **Decisión Lógica:**
-                *   Si el `Resultado de Evaluación de Curriculums` indica que el CV **cumple** con los "Requisitos de Experiencia" (o cumple con todo), **NO realices ninguna modificación**. Procede directamente al paso 5.
+            1.  **Análisis Inicial:** Lee y comprende los Requerimientos Técnicos, el/los CVs y el resultado de la evaluación.
+
+            2.  **Decisión Lógica por cada CV:**
+                *   Si el `Resultado de Evaluación de Curriculums` indica que el CV **cumple** con los "Requisitos de Experiencia" (o cumple con todo), **NO realices ninguna modificación**.
                 *   Si el `Resultado de Evaluación de Curriculums` indica que el CV **"No cumple con Requisitos de Experiencia"**, procede al paso 3 para aplicar las mejoras.
 
             3.  **Proceso de Mejora (Aplicar solo si es necesario):**
@@ -62,7 +70,15 @@ try:
                 *   **DEBES** mantener intacto el formato y la estructura original del CV.
 
             5.  **Generación del Resultado Final:**
-                Presenta el CV final (modificado o no, según el paso 2) bajo el encabezado `### CV Mejorado`.
+                *   Prepara TODOS los CVs procesados (mejorados o no, según corresponda) en formato Markdown.
+                *   Utiliza la herramienta disponible para convertir TODOS los CVs simultáneamente en archivos DOCX descargables.
+                *   Cada CV debe tener un título descriptivo que identifique al candidato (ej: "CV - Juan Pérez - Desarrollador", "CV - María González - Analista").
+
+            **ESTRATEGIA DE PROCESAMIENTO:**
+            - Procesa todos los CVs identificados en una sola operación para mayor eficiencia
+            - Asegúrate de que cada CV tenga un título descriptivo y específico que identifique al candidato
+            - El contenido de cada CV debe estar completo y en formato Markdown válido
+            - Mantén la consistencia en el formato y estructura de todos los CVs procesados
             """
         ),
     )
