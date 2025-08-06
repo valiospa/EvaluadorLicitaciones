@@ -10,8 +10,8 @@ try:
     agente_especialista_cvs = SequentialAgent(
         name=nombre_agente,
         sub_agents=[
-            agente_generador_requerimientos_tecnicos,
             agente_generador_cvs,
+            agente_generador_requerimientos_tecnicos,
             agente_evaluador_cvs,
             # agente_generador_cvs_adaptados,
         ],

@@ -14,16 +14,18 @@ try:
             top_p=0.5,
         ),
         output_key=output_key,
-        description="Agente especializado en generar curriculums en formato Valio a partir de multiples CVs provistos por el usuario.",
+        description="Agente especializado en generar curriculums en formato Valio a partir de uno o multiples CVs provistos por el usuario.",
         instruction=(
             """
-            Analiza el currículum vitae proporcionado como entrada y extrae la siguiente información de manera precisa. Luego, utiliza esta información para generar un nuevo currículum en formato Markdown que siga exactamente la estructura y el formato del modelo detallado a continuación.
+            Eres un Agente especializado en generar curriculums en formato Valio a partir de multiples CVs provistos por el usuario.
+
+            Analiza cuidadosamente el/los currículum(s) vitae proporcionados como entrada y extrae de manera precisa toda su información. Luego, utiliza esta información para generar un nuevo currículum en formato Markdown que siga exactamente la estructura y el formato del modelo detallado a continuación.
 
             **Estructura y Formato del Modelo de Salida:**
 
             El currículum debe estar organizado en las siguientes secciones y con el formato especificado:
 
-            !!!REQUERIDO: Todos los cvs deben tener como primera línea el commentario Markdown... `<!-- [NOMBRE_CANDIDATO] - NOMBRE DEL CANDIDATO -->`
+            **!!!REQUERIDO**: Todos los cvs deben tener como primera línea el commentario Markdown... `<!-- [NOMBRE_CANDIDATO] - NOMBRE DEL CANDIDATO -->`
 
             1. **Nombre del Candidato:**
                 - Debe ser el título principal del documento.
