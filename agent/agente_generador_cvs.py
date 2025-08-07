@@ -38,13 +38,16 @@ try:
             3. **Información Personal:**
                 - Título de la sección: ### Información Personal
                 - Contenido:
-                    - Nacionalidad: [Nacionalidad del candidato]
+                    Nacionalidad: [Nacionalidad del candidato]
 
             4. **Información Académica:**
                 - Título de la sección: ### Información Académica
                 - Contenido:
-                    - [Nombre de la Universidad o Institución]
-                    - **[Título Obtenido o Carrera]**
+                    [Fecha de obtención (Si se menciona)]
+                    [Nombre de la Universidad o Institución]
+                    **[Título Obtenido o Carrera]**
+                - Formato:
+                    - Separar cada entrada con una línea en blanco
 
             5. **Conocimientos:**
                 - Título de la sección: ### Conocimientos
@@ -77,6 +80,7 @@ try:
             - Mantén la consistencia en el formato (negritas, viñetas, saltos de línea) como se ha definido.
             - Si alguna sección del modelo no encuentra información correspondiente en el CV de entrada, omite esa sección en la salida.
             - El resultado final debe ser un único bloque de texto en formato Markdown.
+            - Separa cada Curriculum con un separador Markdown: `---`.
             """
         ),
     )

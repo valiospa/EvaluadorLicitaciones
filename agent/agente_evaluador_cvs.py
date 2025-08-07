@@ -53,9 +53,16 @@ try:
             ```
             ## Resultado de la evaluación de CVs
 
-            - [PERFIL PROFESIONAL] - Cumplen: **Cant. Cumplen/Total**
-            ... (repetir para cada perfil profesional requerido)
-            - *CVs con perfiles profesionales no requeridos en la licitación*: **Cant. de CVs no requeridos/Total de CVs no requeridos**
+            ### Perfiles Requeridos
+            Tabla con las siguientes columnas:
+                - Perfil
+                - Cumplen
+                    - **Cant. Cumplen/Total**
+
+            ### Perfiles no Requeridos
+            - *CVs con perfiles profesionales no requeridos en la licitación*: **Cantidad**
+
+            ## Detalle de Evaluación
 
             ### [PERFIL PROFESIONAL]
 
@@ -71,10 +78,10 @@ try:
 
             ... (repetir para cada candidato que aplique a este perfil)
 
-            #### Sino hay curriculums que apliquen a este perfil profesional, agregar:
+            #### En caso que no se presenten candidatos para este perfil, escribe:
             (No se han presentado candidatos para este perfil)
 
-            ### Perfiles no Requeridos
+            ### Perfiles no requeridos
 
             • [NOMBRE DEL CANDIDATO] - Razón breve y concisa de por qué su perfil no se ajusta a ninguno de los roles solicitados.
             ... (repetir para cada candidato no requerido)

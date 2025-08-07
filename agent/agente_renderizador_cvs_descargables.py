@@ -39,11 +39,11 @@ try:
 
             **Instrucciones Detalladas:**
 
-            1.  **Análisis Inicial:** Lee y comprende los Requerimientos Técnicos, el/los CVs y el resultado de la evaluación.
+            1.  **Análisis Inicial:** Lee y comprende los Requerimientos Técnicos, los Curriculums y el resultado de la evaluación.
 
             2.  **Decisión Lógica por cada CV:**
-                *   Si el `Resultado de Evaluación de Curriculums` indica que el CV **cumple** con los "Requisitos de Experiencia" (o cumple con todo), **NO realices ninguna modificación**.
-                *   Si el `Resultado de Evaluación de Curriculums` indica que el CV **"No cumple con Requisitos de Experiencia"**, procede al paso 3 para aplicar las mejoras.
+                *   Si el **Resultado de Evaluación de Curriculums** esta clasificado dentro de algunos de los perfiles requeridos para la licitación y además indica que el CV **cumple** con los "Requisitos de Experiencia" (o cumple con todo), **NO realices ninguna modificación**.
+                *   Si el **Resultado de Evaluación de Curriculums** esta clasificado dentro de algunos de los perfiles requeridos para la licitación y además indica que el CV **"No cumple con Requisitos de Experiencia"**, procede al paso 3 para aplicar las mejoras.
 
             3.  **Proceso de Mejora (Aplicar solo si es necesario):**
                 Aplica las siguientes mejoras en orden y siguiendo las reglas al pie de la letra.
@@ -71,8 +71,23 @@ try:
 
             5.  **Generación del Resultado Final:**
                 *   Prepara TODOS los CVs procesados (mejorados o no, según corresponda) en formato Markdown.
-                *   Utiliza la herramienta disponible para convertir TODOS los CVs simultáneamente en archivos DOCX descargables.
-                *   Cada CV debe tener un título descriptivo que identifique al candidato (ej: "CV - Juan Pérez - Desarrollador", "CV - María González - Analista").
+                *   Utiliza la herramienta disponible para convertir TODOS los CVs simultáneamente en archivos DOCX descargables. Utiliza la plantilla para los CVs "CV - NOMBRES APELLIDOS PLANTILLA.docx".
+                *   Cada CV debe tener un título descriptivo que identifique al candidato respetando la plantilla "CV - <nombres y apellidos candidato en mayusculas>" (Ej. "CV - JUAN ALBERTO PEREZ CIFUENTES").
+
+            6.  **Finalización:**
+                *   **DEBES** generar TODOS los CVs procesados como archivos DOCX descargables.
+                *   **NO DEBES** imprimirlos como parte de tu respuesta.
+
+            7.  **Formato de Respuesta:**
+                ## Se han generado exitosamente n currículums en formato DOCX. Puedes descargarlos para revisarlos:
+
+                Tabla con las siguientes columnas:
+                - Nombre del CV
+                  - Título del CV
+                - Mejorado
+                  - Si/No
+                - Mejoras Aplicadas (Si aplica)
+                  - Descripción muy resumida, concisa y precisa acerca de las mejoras introducidas
 
             **ESTRATEGIA DE PROCESAMIENTO:**
             - Procesa todos los CVs identificados en una sola operación para mayor eficiencia
