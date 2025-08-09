@@ -21,4 +21,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-google-adk = { git = "https://github.com/imjaroiswebdev/adk-python.git", rev = "cffc8cc9b654d6880509b87a342b2491760d8c2f" }
+google-adk = { git = "https://github.com/imjaroiswebdev/adk-python.git", rev = "653dbf5" }

@@ -133,7 +133,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-adk", git = "https://github.com/imjaroiswebdev/adk-python.git?rev=cffc8cc9b654d6880509b87a342b2491760d8c2f" },
+    { name = "google-adk", git = "https://github.com/imjaroiswebdev/adk-python.git?rev=653dbf5" },
     { name = "google-cloud-aiplatform", extras = ["adk", "agent-engines", "vertexai"], specifier = ">=1.104.0" },
     { name = "litellm", specifier = ">=1.68.1" },
     { name = "markdown", specifier = ">=3.5.2" },
@@ -430,8 +430,8 @@ wheels = [
 
 [[package]]
 name = "google-adk"
-version = "1.9.0"
-source = { git = "https://github.com/imjaroiswebdev/adk-python.git?rev=cffc8cc9b654d6880509b87a342b2491760d8c2f#cffc8cc9b654d6880509b87a342b2491760d8c2f" }
+version = "1.10.0"
+source = { git = "https://github.com/imjaroiswebdev/adk-python.git?rev=653dbf5#653dbf5822e4b9c495a548e2197352d3b1d5d869" }
 dependencies = [
     { name = "absolufy-imports" },
     { name = "anyio" },
