@@ -53,9 +53,9 @@ try:
                 - Título de la sección: ### Conocimientos
                 - Contenido: Una lista con viñetas de las habilidades técnicas, herramientas y software que domina el candidato.
                 - Formato:
-                    - * [Habilidad 1]
-                    - * [Habilidad 2]
-                    - * [Habilidad 3]
+                    - [Habilidad 1]
+                    - [Habilidad 2]
+                    - [Habilidad 3]
                     - ... y así sucesivamente.
 
             6. **Cursos y/o Capacitaciones:**
