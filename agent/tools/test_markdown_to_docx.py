@@ -133,11 +133,11 @@ class TestBatchRenderToDocx:
             assert "## Archivos DOCX Generados en Lote" in result
             assert "Se han generado exitosamente 1 formularios" in result
             assert "Documento Simple" in result
-            assert "documento_simple.docx" in result
+            assert "Documento Simple.docx" in result
             
             # Verify artifact was saved
-            assert "documento_simple.docx" in mock_tool_context.artifacts
-            assert mock_tool_context.artifacts["documento_simple.docx"]["version"] == 1
+            assert "Documento Simple.docx" in mock_tool_context.artifacts
+            assert mock_tool_context.artifacts["Documento Simple.docx"]["version"] == 1
 
     @pytest.mark.asyncio
     @patch('markdown_to_docx.types.Part', MockPart)
@@ -164,7 +164,7 @@ class TestBatchRenderToDocx:
             assert "Manual de Usuario" in result
             
             # Verify all artifacts were saved
-            expected_files = ["documento_técnico.docx", "propuesta_económica.docx", "manual_de_usuario.docx"]
+            expected_files = ["Documento Técnico.docx", "Propuesta Económica.docx", "Manual de Usuario.docx"]
             for filename in expected_files:
                 assert filename in mock_tool_context.artifacts
             
@@ -246,7 +246,7 @@ class TestBatchRenderToDocx:
             result = await batch_render_to_docx(mock_tool_context, special_docs)
             
             # Verify filename sanitization
-            expected_filename = "documento_con_caracteres_especiales_&_símbolos.docx"
+            expected_filename = "Documento_Con Caracteres Especiales & Símbolos.docx"
             assert expected_filename in mock_tool_context.artifacts
 
     @pytest.mark.asyncio
@@ -320,7 +320,7 @@ $$E = mc^2$$
             assert len(mock_tool_context.artifacts) == 3
             
             # Verify each document type was handled
-            expected_files = ["markdown_complejo.docx", "markdown_mínimo.docx", "markdown_vacío.docx"]
+            expected_files = ["Markdown Complejo.docx", "Markdown Mínimo.docx", "Markdown Vacío.docx"]
             for filename in expected_files:
                 assert filename in mock_tool_context.artifacts
 
@@ -374,5 +374,5 @@ $$E = mc^2$$
             
             # Verify all expected files are present
             for i in range(10):
-                expected_filename = f"documento_{i+1:02d}.docx"
+                expected_filename = f"Documento {i+1:02d}.docx"
                 assert expected_filename in mock_tool_context.artifacts

@@ -46,8 +46,7 @@ try:
                     [Fecha de obtención (Si se menciona)]
                     [Nombre de la Universidad o Institución]
                     **[Título Obtenido o Carrera]**
-                - Formato:
-                    - Separar cada entrada con una línea en blanco
+                - Formato: Separar cada entrada con una línea en blanco
 
             5. **Conocimientos:**
                 - Título de la sección: ### Conocimientos
@@ -63,16 +62,18 @@ try:
                 - Contenido:
                     - [Nombre de la Institución o Plataforma]
                     - **[Nombre de la Certificación o Curso]**
+                - Formato: Separar cada entrada con una línea en blanco
 
             7. **Experiencia Laboral:**
                 - Título de la sección: ### Experiencia Laboral
+                - Formato: Separar cada entrada con una línea en blanco
                 - Organiza cada experiencia en orden cronológico inverso (de la más reciente a la más antigua).
                 - Para cada puesto de trabajo, sigue esta estructura:
                     - **[Mes de Inicio y Año] – [Mes de Finalización y Año (o "a la fecha")]**
                     - **[Nombre de la Empresa]**
                     - **[Cargo Ocupado]**
                     - (Opcional) Si se menciona un cliente específico: *CLIENTE: [Nombre del Cliente]*
-                    - Una lista con viñetas (*) que describa las responsabilidades, logros y proyectos clave.
+                    - Una lista con viñetas (-) que describa las responsabilidades, logros y proyectos clave.
                     - (Opcional) Si dentro de una misma experiencia se detallan proyectos específicos, introduce cada uno con un subtítulo en negrita: **Proyecto enfocado en [Descripción del Proyecto]**.
 
             **Instrucciones Finales:**

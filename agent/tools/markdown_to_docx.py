@@ -77,12 +77,13 @@ async def batch_render_to_docx(
         """Convert a single document to DOCX and save as artifact."""
         title = doc['title']
         content = doc['content']
-        # filename = f"{title.lower().replace(' ', '_').replace('/', '_')}.docx"
-        filename = f"{title.lower().replace(' ', '_').replace('/', '_')}.docx"
+        safe_title = title.replace("/", "_").replace("\\", "_")
+        filename = f"{safe_title}.docx"
         
         with tempfile.TemporaryDirectory() as tmpdir:
             md_path = os.path.join(tmpdir, f"temp_{hash(title)}.md")
             docx_path = os.path.join(tmpdir, f"temp_{hash(title)}.docx")
+            logging.info(f"DEBUG - Using temporary files: {md_path}, {docx_path}")
             
             # Write markdown content to temporary file
             with open(md_path, "w", encoding="utf-8") as f:
@@ -91,14 +92,16 @@ async def batch_render_to_docx(
             # Build Pandoc command with optional template
             pandoc_cmd = [
                 "pandoc",
+                "-f", "markdown+hard_line_breaks",
                 md_path,
-                "-o",
-                docx_path,
+                "-o", docx_path,
             ]
             
             # Add template reference if provided
             if template_path:
                 pandoc_cmd.extend(["--reference-doc", template_path])
+            # Log final pandoc command for debugging
+            logging.info(f"DEBUG - Pandoc command: {pandoc_cmd}")
             
             # Convert using Pandoc
             process = await asyncio.create_subprocess_exec(
