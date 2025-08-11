@@ -1,0 +1,31 @@
+{
+  "eval_set_id": "ejemplo_minimo",
+  "name": "Evalset de ejemplo mínimo",
+  "description": "Evalset de ejemplo con una sesión mínima.",
+  "eval_cases": [
+    {
+      "eval_id": "session_01",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [{ "text": "Hola, ¿qué puedes hacer?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "user",
+        "state": {}
+      }
+    }
+  ]
+}

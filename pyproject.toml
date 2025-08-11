@@ -12,7 +12,7 @@ dependencies = [
     "pandas>=2.3.0",
     "pytest>=8.4.0",
     "google-cloud-aiplatform[adk,agent-engines,vertexai]>=1.104.0",
-    "google-adk",
+    "google-adk[eval]",
 ]
 
 [dependency-groups]

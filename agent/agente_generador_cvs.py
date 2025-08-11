@@ -25,7 +25,7 @@ try:
 
             El currículum debe estar organizado en las siguientes secciones y con el formato especificado:
 
-            **!!!REQUERIDO**: Todos los cvs deben tener como primera línea el commentario Markdown... `<!-- [NOMBRE_CANDIDATO] - NOMBRE DEL CANDIDATO -->`
+            **!!!REQUERIDO**: Todos los cvs deben tener como primera línea el comentario Markdown... `<!-- [NOMBRE_CANDIDATO] - NOMBRE DEL CANDIDATO -->`
 
             1. **Nombre del Candidato:**
                 - Debe ser el título principal del documento.
@@ -46,7 +46,7 @@ try:
                     [Fecha de obtención (Si se menciona)]
                     [Nombre de la Universidad o Institución]
                     **[Título Obtenido o Carrera]**
-                - Formato: Separar cada entrada con una línea en blanco
+                - Formato: Separar cada entrada con dos (2) líneas en blanco
 
             5. **Conocimientos:**
                 - Título de la sección: ### Conocimientos
@@ -60,19 +60,18 @@ try:
             6. **Cursos y/o Capacitaciones:**
                 - Título de la sección: ### Cursos y/o Capacitaciones
                 - Contenido:
-                    - [Nombre de la Institución o Plataforma]
-                    - **[Nombre de la Certificación o Curso]**
-                - Formato: Separar cada entrada con una línea en blanco
+                    - [Fecha de obtención (Si se menciona) - **[Nombre de la Certificación o Curso]** - Nombre de la Institución o Plataforma]
 
             7. **Experiencia Laboral:**
                 - Título de la sección: ### Experiencia Laboral
-                - Formato: Separar cada entrada con una línea en blanco
+                - Formato: Separar cada entrada con dos (2) líneas en blanco
                 - Organiza cada experiencia en orden cronológico inverso (de la más reciente a la más antigua).
                 - Para cada puesto de trabajo, sigue esta estructura:
                     - **[Mes de Inicio y Año] – [Mes de Finalización y Año (o "a la fecha")]**
                     - **[Nombre de la Empresa]**
                     - **[Cargo Ocupado]**
                     - (Opcional) Si se menciona un cliente específico: *CLIENTE: [Nombre del Cliente]*
+                    - Dejar una línea en blanco
                     - Una lista con viñetas (-) que describa las responsabilidades, logros y proyectos clave.
                     - (Opcional) Si dentro de una misma experiencia se detallan proyectos específicos, introduce cada uno con un subtítulo en negrita: **Proyecto enfocado en [Descripción del Proyecto]**.
 
