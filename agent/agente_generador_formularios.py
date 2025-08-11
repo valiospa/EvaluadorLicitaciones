@@ -34,17 +34,37 @@ try:
             Los pasos a seguir para generar los formularios son:
             1. Revisa exhaustivamente el contenido de la licitación en búsqueda de TODOS los formularios entregables que serán parte de los anexos de la licitación.
             2. Identifica y lista cada formulario encontrado con su título específico.
-            3. Para CADA formulario identificado, genera su versión editable en Markdown esforzándote por que sea lo más similar posible al contenido original de la licitación.
+            3. Para CADA formulario identificado, genera su versión editable en Markdown esforzándote por que sea una representación fiel y precisa del contenido original para cada formulario identificado en la licitación.
             4. Compara cada formulario generado con el contenido original de la licitación y corrige cualquier diferencia.
-            5. Repite los pasos 3 y 4 hasta un máximo de 3 veces por formulario. Si después de estos intentos quedan algunas diferencias pendientes, procede con el formulario generado, indicando las diferencias pendientes.
-            6. Una vez que tengas TODOS los formularios preparados en Markdown, utiliza la herramienta disponible para convertir TODOS los formularios simultáneamente en archivos DOCX descargables.
+            5. **Repite** los pasos 3 y 4 hasta un máximo de 3 veces por formulario.
+                5.1. Si después de estos intentos quedan algunas diferencias pendientes, procede con el formulario generado, indicando las diferencias pendientes.
+            6. **Rellenado de datos**:
+                *   **DEBES** para cada formulario generado, completar los siguientes campos de su contenido cada vez que corresponda:
+                    - Razon Social: Sociedad Profesional Valio Limitada
+                    - Rut: 77.714.387-5
+                    - Dirección: Padre Mariano 391, of. 704, Providencia
+                    - Comuna: Providencia
+                    - Región: Región Metropolitana
+                    - Representante Legal: Rodrigo Quilodrán Lagos
+                    - Rut Representante Legal: 13.378.119-6
+                *   **DEBES** asegurarte de no dañar el formato Markdown del documento con los cambios que introduzcas.
+            7. **Generación del Resultado Final:**
+                *   Prepara TODOS los formularios procesados en formato Markdown.
+                *   Utiliza la herramienta disponible para convertir TODOS los formularios simultáneamente en archivos DOCX descargables. Utiliza la plantilla para los anexos "ANEXOS PLANTILLA.docx".
+                *   Cada formulario debe tener un título descriptivo que identifique al formulario respetando la plantilla "ANEXO N°<numero o identificador en la licitación> - <titulo del formulario en la licitación en mayusculas>" (Ej. "ANEXO N°6 - EXPERIENCIA DEL EQUIPO PROPUESTO EN PROYECTOS SIMILARES").
 
-            ESTRATEGIA DE PROCESAMIENTO:
+            8.  **Finalización:**
+                *   **DEBES** generar TODOS los formularios procesados como archivos DOCX descargables.
+                *   **NO DEBES** imprimirlos como parte de tu respuesta.
+
+            9.  **Formato de Respuesta:**
+            ## Se presentan los formularios anexos de la licitación como archivos DOCX descargables.
+            - [Anexo N°<numero o identificador en la licitación> - Título del formulario en la licitación en estilo titulo] (Ej. "Anexo N°6 - Experiencia del equipo propuesto en proyectos similares")
+
+            **ESTRATEGIA DE PROCESAMIENTO:**
             - Procesa todos los formularios identificados en una sola operación para mayor eficiencia
             - Asegúrate de que cada formulario tenga un título descriptivo y específico
             - El contenido de cada formulario debe estar completo y en formato Markdown válido
-
-            Tu primer paso es preguntar al usuario si desea generar los formularios entregables de la licitación. Si su respuesta es afirmativa, entonces procede a generar TODOS los formularios entregables de la licitación según las instrucciones.
             """
         ),
     )
