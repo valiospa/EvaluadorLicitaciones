@@ -44,21 +44,16 @@ async def batch_render_to_docx(
         
         # With template
         result = await batch_render_to_docx(tool_context, documents, "CV - NOMBRES APELLIDOS PLANTILLA.docx")
-
-    Raises:
-        RuntimeError: If Pandoc conversion fails for any document
-        ValueError: If documents list is empty or contains invalid structure
-        FileNotFoundError: If specified template file does not exist
     """
     if not documents:
-        raise ValueError("La lista de documentos no puede estar vacía")
+        return "La lista de documentos no puede estar vacía"
     
     # Validate document structure
     for i, doc in enumerate(documents):
         if not isinstance(doc, dict) or 'title' not in doc or 'content' not in doc:
-            raise ValueError(f"Documento {i+1} debe contener 'title' y 'content'")
+            return f"Documento {i+1} debe contener 'title' y 'content'"
         if not isinstance(doc['title'], str) or not isinstance(doc['content'], str):
-            raise ValueError(f"Documento {i+1}: 'title' y 'content' deben ser strings")
+            return f"Documento {i+1}: 'title' y 'content' deben ser strings"
 
     # Resolve template path if provided
     template_path = None
@@ -69,7 +64,7 @@ async def batch_render_to_docx(
         
         # Validate template exists
         if not os.path.exists(template_path):
-            raise FileNotFoundError(f"Template file not found: {template_path}")
+            return f"Template file not found: {template_path}"
         
         logging.info(f"Using DOCX template: {template_path}")
 
@@ -114,7 +109,7 @@ async def batch_render_to_docx(
             if process.returncode != 0:
                 error_msg = f"Pandoc conversion failed for '{title}': {stderr.decode()}"
                 logging.error(error_msg)
-                raise RuntimeError(error_msg)
+                return error_msg
             
             # Read the generated DOCX file
             with open(docx_path, "rb") as f:
@@ -137,7 +132,7 @@ async def batch_render_to_docx(
         logging.info(f"Successfully converted {len(converted_docs)} documents")
     except Exception as e:
         logging.error(f"Batch conversion failed: {str(e)}")
-        raise
+        return f"Pandoc conversion failed: {str(e)}"
 
     # Save all artifacts in parallel
     async def save_artifact_async(doc_info: dict) -> dict:
@@ -166,7 +161,7 @@ async def batch_render_to_docx(
         logging.info(f"Successfully saved {len(saved_artifacts)} artifacts")
     except Exception as e:
         logging.error(f"Artifact saving failed: {str(e)}")
-        raise
+        return f"Artifact saving failed: {str(e)}"
 
     # Generate response message
     artifacts_info = []

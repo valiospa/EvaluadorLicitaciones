@@ -2,6 +2,10 @@
 
 Este documento describe la arquitectura y los procesos de desarrollo y despliegue para la aplicación "Asistente de Licitaciones".
 
+## Prompts Utiles
+
+Consultar [Prompts Utiles](prompts_utiles.md)
+
 ## 1. Arquitectura de Despliegue en Cloud Run
 
 La aplicación se despliega en Google Cloud Run como un servicio multi-contenedor gestionado por Terraform. Esta arquitectura consta de tres componentes principales:

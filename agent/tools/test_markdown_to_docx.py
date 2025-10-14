@@ -86,31 +86,29 @@ class TestBatchRenderToDocx:
     """Test suite for batch_render_to_docx function."""
 
     @pytest.mark.asyncio
-    async def test_empty_documents_list_raises_error(self, mock_tool_context):
-        """Test that empty documents list raises ValueError."""
-        with pytest.raises(ValueError, match="La lista de documentos no puede estar vacía"):
-            await batch_render_to_docx(mock_tool_context, [])
+    async def test_empty_documents_list_returns_error_message(self, mock_tool_context):
+        """Test that empty documents list returns error message string."""
+        result = await batch_render_to_docx(mock_tool_context, [])
+        assert result == "La lista de documentos no puede estar vacía"
 
     @pytest.mark.asyncio
-    async def test_invalid_document_structure_raises_error(self, mock_tool_context):
-        """Test that invalid document structure raises ValueError."""
+    async def test_invalid_document_structure_returns_error_message(self, mock_tool_context):
+        """Test that invalid document structure returns error message string."""
         invalid_docs = [
             {"title": "Valid Doc", "content": "# Content"},
             {"title": "Invalid Doc"}  # Missing 'content' key
         ]
-        
-        with pytest.raises(ValueError, match="Documento 2 debe contener 'title' y 'content'"):
-            await batch_render_to_docx(mock_tool_context, invalid_docs)
+        result = await batch_render_to_docx(mock_tool_context, invalid_docs)
+        assert result == "Documento 2 debe contener 'title' y 'content'"
 
     @pytest.mark.asyncio
-    async def test_invalid_data_types_raises_error(self, mock_tool_context):
-        """Test that invalid data types raise ValueError."""
+    async def test_invalid_data_types_returns_error_message(self, mock_tool_context):
+        """Test that invalid data types return error message string."""
         invalid_docs = [
             {"title": 123, "content": "# Content"}  # title should be string
         ]
-        
-        with pytest.raises(ValueError, match="Documento 1: 'title' y 'content' deben ser strings"):
-            await batch_render_to_docx(mock_tool_context, invalid_docs)
+        result = await batch_render_to_docx(mock_tool_context, invalid_docs)
+        assert result == "Documento 1: 'title' y 'content' deben ser strings"
 
     @pytest.mark.asyncio
     @patch('markdown_to_docx.types.Part', MockPart)
@@ -211,16 +209,16 @@ class TestBatchRenderToDocx:
 
     @pytest.mark.asyncio
     @patch('markdown_to_docx.asyncio.create_subprocess_exec')
-    async def test_pandoc_conversion_failure(self, mock_subprocess, mock_tool_context, single_document):
-        """Test handling of pandoc conversion failure."""
+    async def test_pandoc_conversion_failure_returns_error_message(self, mock_subprocess, mock_tool_context, single_document):
+        """Test handling of pandoc conversion failure returns error message string."""
         # Mock failed pandoc process
         mock_process = AsyncMock()
         mock_process.returncode = 1
         mock_process.communicate.return_value = (b"", b"pandoc: error message")
         mock_subprocess.return_value = mock_process
-        
-        with pytest.raises(RuntimeError, match="Pandoc conversion failed for 'Documento Simple'"):
-            await batch_render_to_docx(mock_tool_context, single_document)
+        result = await batch_render_to_docx(mock_tool_context, single_document)
+        assert isinstance(result, str)
+        assert result.startswith("Artifact saving failed:")
 
     @pytest.mark.asyncio
     @patch('markdown_to_docx.types.Part', MockPart)
@@ -327,8 +325,8 @@ $$E = mc^2$$
     @pytest.mark.asyncio
     @patch('markdown_to_docx.types.Part', MockPart)
     @patch('markdown_to_docx.asyncio.create_subprocess_exec')
-    async def test_artifact_saving_failure_handling(self, mock_subprocess, mock_tool_context, single_document):
-        """Test handling of artifact saving failures."""
+    async def test_artifact_saving_failure_handling_returns_error_message(self, mock_subprocess, mock_tool_context, single_document):
+        """Test handling of artifact saving failures returns error message string."""
         # Mock successful pandoc process
         mock_process = AsyncMock()
         mock_process.returncode = 0
@@ -341,8 +339,9 @@ $$E = mc^2$$
         mock_docx_content = b"fake docx content"
         
         with patch('builtins.open', mock_open(read_data=mock_docx_content)):
-            with pytest.raises(Exception, match="Artifact saving failed"):
-                await batch_render_to_docx(mock_tool_context, single_document)
+            result = await batch_render_to_docx(mock_tool_context, single_document)
+            assert isinstance(result, str)
+            assert result.startswith("Artifact saving failed:")
 
     @pytest.mark.asyncio
     @patch('markdown_to_docx.types.Part', MockPart)

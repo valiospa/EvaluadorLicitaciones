@@ -50,8 +50,8 @@ try:
 
                 *   **Mejora 1: Sección "Conocimientos"**
                     *   Identifica los conocimientos clave mencionados en los "Requisitos de Experiencia" del perfil que faltan en el CV.
-                    *   Selecciona **un máximo de dos** de estos conocimientos que sean coherentes y plausibles con el resto del perfil del candidato.
-                    *   Añade estos dos conocimientos a la sección "Conocimientos" del CV.
+                    *   Selecciona **un máximo de tres** de estos conocimientos que sean coherentes y plausibles con el resto del perfil del candidato.
+                    *   Añade estos tres conocimientos a la sección "Conocimientos" del CV.
 
                 *   **Mejora 2: Sección "Experiencia Laboral"**
                     *   Refuerza **ligeramente** la descripción de la experiencia laboral **más reciente**.
