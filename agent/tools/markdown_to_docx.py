@@ -2,8 +2,9 @@ import asyncio
 import logging
 import os
 import tempfile
-import copy
+import datetime
 
+from copy import deepcopy
 from google.adk.tools.tool_context import ToolContext
 from google.adk.tools.base_tool import BaseTool
 from google.genai import types
@@ -109,7 +110,11 @@ async def batch_render_to_docx(
             if process.returncode != 0:
                 error_msg = f"Pandoc conversion failed for '{title}': {stderr.decode()}"
                 logging.error(error_msg)
-                return error_msg
+                return {
+                    'title': title,
+                    'filename': filename,
+                    'error': error_msg
+                }
             
             # Read the generated DOCX file
             with open(docx_path, "rb") as f:
@@ -133,6 +138,12 @@ async def batch_render_to_docx(
     except Exception as e:
         logging.error(f"Batch conversion failed: {str(e)}")
         return f"Pandoc conversion failed: {str(e)}"
+
+    # Check for conversion errors
+    errors = [doc for doc in converted_docs if 'error' in doc]
+    if errors:
+        error_messages = [f"- {doc['title']}: {doc['error']}" for doc in errors]
+        return "Artifact saving failed: Errores durante la conversión:\n" + "\n".join(error_messages)
 
     # Save all artifacts in parallel
     async def save_artifact_async(doc_info: dict) -> dict:
@@ -184,36 +195,37 @@ async def load_artifacts(
     downloadable_files = []
     try:
         logging.info(f"Tool response: {tool_response}")
-        available_files = tool_context.list_artifacts()
+        available_files = await tool_context.list_artifacts()
         logging.info(f"Archivos disponibles: {available_files}")
 
         if not available_files:
             logging.info("No se han guardado archivos.")
         else:
             for filename in available_files:
-                artifact = tool_context.load_artifact(filename=filename)
-                logging.info(
-                    f"Archivo cargado: {filename}, version: {artifact.version}, mime_type: {artifact.mime_type}"
-                )
-                downloadable_files.append(
-                    {
-                        "filename": filename,
-                        "artifact": artifact,
-                    }
-                )
+                artifact = await tool_context.load_artifact(filename=filename)
+                if artifact is not None and artifact.inline_data is not None:
+                    logging.info(
+                        f"Archivo cargado: {filename}, mime_type: {artifact.inline_data.mime_type}"
+                    )
+                    downloadable_files.append(
+                        {
+                            "filename": filename,
+                            "artifact": artifact,
+                        }
+                    )
     except ValueError as e:
         logging.error(f"Error al listar archivos: {e}. Is ArtifactService configured?")
     except Exception as e:
         logging.error(f"Error inesperado al listar archivos: {e}")
 
-    modified_tool_response = copy.deepcopy(tool_response)
+    modified_tool_response = deepcopy(tool_response)
     if downloadable_files:
         # Mejora 2: Ordenamiento alfabético de archivos
         downloadable_files.sort(key=lambda x: x['filename'].lower())
         
         files = "\n".join(
             [
-                f"- [{file['filename']}]({file['artifact'].data})"
+                f"- [{file['filename']}]({file['artifact'].inline_data.data})"
                 for file in downloadable_files
             ]
         )
@@ -228,12 +240,9 @@ async def load_artifacts(
             description = f"Se han generado {file_count} formularios en formato DOCX para descargar:"
         
         # Mejora 3: Metadatos adicionales sobre la generación
-        import datetime
         timestamp = datetime.datetime.now().strftime("%d/%m/%Y a las %H:%M")
         
-        modified_tool_response[
-            "result"
-        ] = f"""{title}
+        result = f"""{title}
 
 {description}
 
@@ -246,7 +255,11 @@ async def load_artifacts(
 
 Puede descargar estos archivos para completar los formularios en Microsoft Word u otras aplicaciones compatibles."""
 
+        if isinstance(modified_tool_response, str):
+            modified_tool_response = result
+        else:
+            modified_tool_response["result"] = result
         logging.info(f"Modificado tool response: {modified_tool_response}")
 
-    return tool_response
+    return modified_tool_response
 
