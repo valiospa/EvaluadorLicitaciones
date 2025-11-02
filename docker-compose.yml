@@ -14,6 +14,7 @@ services:
       - VERTEXAI_AGENT_ENGINE_RESOURCE_ID=${VERTEXAI_AGENT_ENGINE_RESOURCE_ID}
       - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
       - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
+      - EXPERIENCIA_VALIO_SPREADSHEET_ID=${EXPERIENCIA_VALIO_SPREADSHEET_ID}
     volumes:
       - ./agent:/app/agent:delegated
       - ./.gcloud_service_account_key.json:/secrets/gcloud_service_account_key.json:ro

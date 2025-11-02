@@ -127,6 +127,10 @@ resource "google_cloud_run_v2_service" "app" {
         name  = "GOOGLE_CLOUD_LOCATION"
         value = var.region
       }
+      env {
+        name  = "EXPERIENCIA_VALIO_SPREADSHEET_ID"
+        value = var.experiencia_valio_spreadsheet_id
+      }
       resources {
         limits = {
           cpu    = "2000m"

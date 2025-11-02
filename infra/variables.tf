@@ -35,6 +35,11 @@ variable "google_api_key" {
   type        = string
 }
 
+variable "experiencia_valio_spreadsheet_id" {
+  description = "ID de la hoja de cálculo con las experiencias de Valio"
+  type        = string
+}
+
 variable "oauth2_proxy_client_id" {
   description = "OAuth2 Proxy Google Client ID"
   type        = string
