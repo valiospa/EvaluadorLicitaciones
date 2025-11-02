@@ -7,6 +7,7 @@ from agent.agente_conversador import agente_conversador
 from agent.agente_especialista_cvs import agente_especialista_cvs
 from agent.agente_especialista_licitiaciones import agente_especialista_licitaciones
 from agent.agente_generador_formularios import agente_generador_formularios
+from agent.agente_rellenador_formularios import agente_rellenador_formularios
 from agent.models import MODEL_GEMINI_2_5_FLASH_LITE
 
 def inicializar_estado(callback_context: CallbackContext) -> Optional[types.Content]:
@@ -29,6 +30,7 @@ try:
             agente_especialista_licitaciones,
             agente_conversador,
             agente_generador_formularios,
+            agente_rellenador_formularios,
             agente_especialista_cvs,
         ],
         description="Agente orquestador encargado de la ejecución de los agentes especializados.",
