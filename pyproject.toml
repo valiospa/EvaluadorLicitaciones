@@ -12,13 +12,12 @@ dependencies = [
     "pandas>=2.3.0",
     "pytest>=8.4.0",
     "google-cloud-aiplatform[adk,agent-engines,vertexai]>=1.104.0",
-    "google-adk[eval]",
+    "google-adk>=1.16.0",
+    "gspread>=6.1.4",
+    "google-auth>=2.37.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest-asyncio>=1.1.0",
 ]
-
-[tool.uv.sources]
-google-adk = { git = "https://github.com/imjaroiswebdev/adk-python.git", rev = "653dbf5" }
