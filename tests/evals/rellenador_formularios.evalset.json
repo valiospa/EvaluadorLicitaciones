@@ -1,0 +1,203 @@
+{
+  "eval_set_id": "rellenador_formularios",
+  "name": "Evaluación del Agente Rellenador de Formularios",
+  "description": "Evalset para probar la capacidad del agente de descargar formularios de Google Drive, analizarlos con Word MCP Server, rellenarlos con datos de Valio y subirlos de vuelta a Drive.",
+  "eval_cases": [
+    {
+      "eval_id": "rellenar_formulario_basico",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Por favor, rellena el siguiente formulario de licitación con los datos de Valio:\n\nFile ID: 1ABC123XYZ456DEF789GHI (ejemplo)\n\nEste es un formulario de datos de oferente que incluye campos para:\n- Razón Social\n- RUT\n- Dirección\n- Representante Legal\n- RUT del Representante Legal"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "rellenar_formulario_con_tablas_multiples",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Necesito que rellenes este formulario de licitación que tiene múltiples tablas.\n\nURL de Drive: https://drive.google.com/file/d/1XYZ789ABC123DEF456GHI/view\n\nEl formulario contiene:\n1. Tabla de Datos del Oferente (razón social, RUT, dirección)\n2. Tabla de Datos del Representante Legal\n3. Tabla de Información Bancaria\n\nPor favor, completa todas las tablas con la información de Valio y súbelo con el sufijo '_rellenado'."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "verificar_campos_rellenados",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Rellena el formulario con ID: 1DEF456GHI789JKL012MNO\n\nAsegúrate de verificar que todos los campos se rellenaron correctamente antes de subir el documento."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "manejo_de_campos_pendientes",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Este formulario tiene algunos campos adicionales que no están en los datos estándar de Valio:\nhttps://drive.google.com/file/d/1GHI012JKL345MNO678PQR/view\n\nCampos adicionales:\n- Número de empleados\n- Año de fundación\n- Capital social\n\nRellena lo que puedas y marca los campos pendientes que requieren información adicional."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "listar_tablas_documento",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Antes de rellenar este formulario, necesito que me digas cuántas tablas tiene y qué estructura tienen.\n\nFile ID: 1JKL345MNO678PQR901STU\n\nPor favor, descárgalo, lista todas las tablas usando el Word MCP Server, y dame un resumen de la estructura antes de rellenarlo."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "error_file_id_invalido",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Rellena este formulario: file_id_invalido_12345"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "workflow_completo",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Tengo un formulario de licitación que necesito rellenar con los datos de Valio.\n\nFile ID: 1MNO678PQR901STU234VWX\n\nPor favor, realiza el proceso completo:\n1. Descarga el documento\n2. Lista las tablas que contiene\n3. Identifica los campos a rellenar\n4. Rellena con los datos de Valio\n5. Verifica que todos los campos estén correctos\n6. Sube el documento con sufijo '_rellenado'\n7. Dame un reporte completo con el link del documento final"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    }
+  ]
+}
