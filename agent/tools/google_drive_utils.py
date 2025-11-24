@@ -11,7 +11,7 @@ from typing import Optional
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload, MediaIoBaseDownload
-from google.adk.agents.types import ToolContext
+from google.adk.tools.tool_context import ToolContext
 
 
 # Scopes necesarios para leer y escribir en Google Drive

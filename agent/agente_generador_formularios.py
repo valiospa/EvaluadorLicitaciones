@@ -4,6 +4,7 @@ from google.adk.tools import FunctionTool
 
 from agent.models import MODEL_GEMINI_2_5_PRO
 from agent.tools.markdown_to_docx import batch_render_to_docx, load_artifacts
+from agent.tools.consultar_datos_oferente import consultar_datos_oferente
 
 batch_docx_tool = FunctionTool(func=batch_render_to_docx)
 
@@ -20,7 +21,7 @@ try:
         ),
         output_key=output_key,
         description="Agente especializado en generación de formularios entregables para licitaciones",
-        tools=[batch_docx_tool],
+        tools=[consultar_datos_oferente, batch_docx_tool],
         after_tool_callback=load_artifacts,
         instruction=(
             """
@@ -39,15 +40,16 @@ try:
             5. **Repite** los pasos 3 y 4 hasta un máximo de 3 veces por formulario.
                 5.1. Si después de estos intentos quedan algunas diferencias pendientes, procede con el formulario generado, indicando las diferencias pendientes.
             6. **Rellenado de datos**:
-                *   **DEBES** para cada formulario generado, completar los siguientes campos de su contenido cada vez que corresponda:
-                    - Razon Social: Sociedad Profesional Valio Limitada
-                    - Rut: 77.714.387-5
-                    - Dirección: Padre Mariano 391, of. 704, Providencia
-                    - Comuna: Providencia
-                    - Región: Región Metropolitana
-                    - Representante Legal: Rodrigo Quilodrán Lagos
-                    - Rut Representante Legal: 13.378.119-6
-                *   **DEBES** asegurarte de no dañar el formato Markdown del documento con los cambios que introduzcas.
+                *   **PRIMERO** llama a la herramienta `consultar_datos_oferente()` para obtener los datos actualizados de Valio en formato JSON
+                *   **DEBES** usar los datos obtenidos del JSON para completar los siguientes campos en cada formulario generado, cada vez que corresponda:
+                    - Razón Social (usar el campo `razon_social` del JSON)
+                    - RUT (usar el campo `rut` del JSON)
+                    - Dirección (usar el campo `direccion` del JSON)
+                    - Representante Legal (usar `datos_representante_legal.nombre` del JSON)
+                    - RUT Representante Legal (usar `datos_representante_legal.rut` del JSON)
+                *   **NOTA IMPORTANTE**: El JSON solo contiene estos campos. Si el formulario requiere información adicional (como comuna, región, teléfono, email, etc.) que no está en el JSON, deja esos campos vacíos o con placeholders como "[PENDIENTE]"
+                *   **IMPORTANTE**: Usa EXACTAMENTE los valores retornados por la herramienta, sin modificarlos ni inventar datos adicionales
+                *   **DEBES** asegurarte de no dañar el formato Markdown del documento con los cambios que introduzcas
             7. **Generación del Resultado Final:**
                 *   Prepara TODOS los formularios procesados en formato Markdown.
                 *   Utiliza la herramienta disponible para convertir TODOS los formularios simultáneamente en archivos DOCX descargables. Utiliza la plantilla para los anexos "ANEXOS PLANTILLA.docx".
