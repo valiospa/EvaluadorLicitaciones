@@ -2,11 +2,13 @@
 Herramienta custom para rellenar formularios Word con python-docx
 """
 import os
+import asyncio
+import json
 from typing import Dict, List, Optional, Tuple
 
 try:
     from docx import Document
-    from docx.table import Table, _Cell
+    from docx.table import Table, _Cell, _Row
     from docx.text.paragraph import Paragraph
 except ImportError:
     raise ImportError("python-docx no está instalado. Ejecuta: uv pip install python-docx")
@@ -121,7 +123,14 @@ async def rellenar_formulario_word(
     representante_legal: str
 ) -> str:
     """
-    Rellena un formulario Word usando python-docx con precisión quirúrgica
+    DEPRECATED: Usa el enfoque markdown-semántico en su lugar.
+
+    Esta función usa lógica hardcoded para una estructura específica.
+    Para formularios de estructura desconocida, usa:
+    1. convertir_docx_a_markdown()
+    2. aplicar_receta_edicion()
+
+    Rellena un formulario Word usando python-docx con lógica hardcoded.
 
     Args:
         tool_context: Contexto de herramienta ADK
@@ -270,3 +279,399 @@ Archivo listo para descarga.
     except Exception as e:
         import traceback
         return f"❌ Error al rellenar documento: {str(e)}\n\nTraceback:\n{traceback.format_exc()}"
+
+
+# =============================================================================
+# NUEVO ENFOQUE: Markdown-Semántico
+# =============================================================================
+
+async def convertir_docx_a_markdown(
+    tool_context: ToolContext,
+    document_path: str
+) -> str:
+    """
+    Convierte DOCX a Markdown usando Pandoc.
+
+    Args:
+        tool_context: Contexto de herramienta ADK
+        document_path: Ruta al documento Word
+
+    Returns:
+        String de markdown con tablas preservadas
+    """
+    try:
+        # Verificar que el archivo existe
+        if not os.path.exists(document_path):
+            return f"❌ Error: Archivo no encontrado: {document_path}"
+
+        # Ejecutar pandoc con asyncio subprocess
+        process = await asyncio.create_subprocess_exec(
+            'pandoc',
+            '-f', 'docx',
+            '-t', 'markdown',
+            '--wrap=none',
+            document_path,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+
+        stdout, stderr = await process.communicate()
+
+        if process.returncode != 0:
+            error_msg = stderr.decode('utf-8', errors='replace')
+            return f"❌ Error de Pandoc: {error_msg}"
+
+        markdown = stdout.decode('utf-8', errors='replace')
+
+        # Validación básica
+        if len(markdown) < 100:
+            return f"⚠️ Advertencia: Conversión parece incompleta (solo {len(markdown)} caracteres)"
+
+        # Contar tablas (aproximado)
+        tabla_count = markdown.count('|') // 4  # Heurística: aprox 4 pipes por tabla
+
+        return f"""✅ Conversión exitosa
+
+**Documento**: {os.path.basename(document_path)}
+**Caracteres**: {len(markdown)}
+**Tablas detectadas**: ~{tabla_count}
+
+---
+
+{markdown}
+"""
+
+    except FileNotFoundError:
+        return "❌ Error: Pandoc no está instalado. Ejecuta: brew install pandoc"
+    except Exception as e:
+        import traceback
+        return f"❌ Error al convertir documento: {str(e)}\n\nTraceback:\n{traceback.format_exc()}"
+
+
+def _find_table_by_content(doc: Document, identifier: str) -> Optional[Table]:
+    """
+    Encuentra tabla que contiene el texto identificador.
+
+    Args:
+        doc: Documento python-docx
+        identifier: Texto a buscar (ej: "contiene 'Nombre del Oferente'")
+
+    Returns:
+        Tabla encontrada o None
+    """
+    # Extraer texto de búsqueda del identificador
+    # Formato esperado: "contiene 'Texto a buscar'"
+    if "contiene" in identifier.lower():
+        # Extraer texto entre comillas
+        import re
+        match = re.search(r"'([^']+)'", identifier)
+        if not match:
+            return None
+        search_text = match.group(1)
+    else:
+        search_text = identifier
+
+    # Buscar tabla que contenga el texto
+    for tabla in doc.tables:
+        for row in tabla.rows:
+            for cell in row.cells:
+                if search_text.lower() in cell.text.lower():
+                    return tabla
+    return None
+
+
+def _find_row_in_table(table: Table, identifier: str) -> Optional[int]:
+    """
+    Encuentra índice de fila que contiene el texto identificador.
+
+    Args:
+        table: Tabla python-docx
+        identifier: Texto a buscar (ej: "fila con 'RUT'")
+
+    Returns:
+        Índice de fila o None
+
+    Casos especiales:
+    - "fila arriba de X": Busca fila con X, retorna índice - 1
+    - "fila debajo de X": Busca fila con X, retorna índice + 1
+    """
+    import re
+
+    # Casos especiales
+    if "arriba de" in identifier.lower():
+        match = re.search(r"'([^']+)'", identifier)
+        if not match:
+            return None
+        search_text = match.group(1)
+
+        for row_idx, row in enumerate(table.rows):
+            for cell in row.cells:
+                if search_text.lower() in cell.text.lower():
+                    if row_idx > 0:
+                        return row_idx - 1
+        return None
+
+    elif "debajo de" in identifier.lower():
+        match = re.search(r"'([^']+)'", identifier)
+        if not match:
+            return None
+        search_text = match.group(1)
+
+        for row_idx, row in enumerate(table.rows):
+            for cell in row.cells:
+                if search_text.lower() in cell.text.lower():
+                    if row_idx < len(table.rows) - 1:
+                        return row_idx + 1
+        return None
+
+    # Caso normal: "fila con X"
+    if "fila con" in identifier.lower():
+        match = re.search(r"'([^']+)'", identifier)
+        if not match:
+            return None
+        search_text = match.group(1)
+    else:
+        search_text = identifier
+
+    for row_idx, row in enumerate(table.rows):
+        for cell in row.cells:
+            if search_text.lower() in cell.text.lower():
+                return row_idx
+
+    return None
+
+
+def _determine_target_column(row: _Row, identifier_col: int, target_spec: str) -> int:
+    """
+    Determina índice de columna objetivo.
+
+    Args:
+        row: Fila de la tabla
+        identifier_col: Columna donde se encontró el identificador
+        target_spec: "next", "same", "previous", o número
+
+    Returns:
+        Índice de columna objetivo
+    """
+    if target_spec == "next":
+        return identifier_col + 1
+    elif target_spec == "same":
+        return identifier_col
+    elif target_spec == "previous":
+        return identifier_col - 1 if identifier_col > 0 else 0
+    else:
+        # Asumir número
+        try:
+            return int(target_spec)
+        except ValueError:
+            return identifier_col + 1  # Default: next
+
+
+def _verify_no_redundancy(doc: Document, field_values: Dict[str, str]) -> Dict[str, int]:
+    """
+    CRÍTICO: Verifica que cada valor insertado aparece exactamente 1 vez.
+
+    Args:
+        doc: Documento rellenado
+        field_values: Dict de {field_name: value}
+
+    Returns:
+        Dict de {field_name: count}
+
+    Raise warning si count != 1 para cualquier campo
+    """
+    # Extraer todo el texto del documento
+    texto_completo = "\n".join([para.text for para in doc.paragraphs])
+    for tabla in doc.tables:
+        for row in tabla.rows:
+            for cell in row.cells:
+                texto_completo += "\n" + cell.text
+
+    # Contar apariciones
+    counts = {}
+    for field_name, value in field_values.items():
+        counts[field_name] = texto_completo.count(value)
+
+    return counts
+
+
+async def aplicar_receta_edicion(
+    tool_context: ToolContext,
+    document_path: str,
+    receta_json: str
+) -> str:
+    """
+    Aplica receta de edición al documento DOCX ORIGINAL usando navegación estructural.
+
+    CRÍTICO: Modifica el DOCX original preservando TODO el formato. NO re-genera.
+
+    Formato de Receta JSON (basado en ESTRUCTURA, no en texto exacto):
+    {
+      "edits": [
+        {
+          "type": "fill_table_cell",
+          "table_identifier": "contiene 'Nombre del Oferente'",
+          "row_identifier": "fila con 'Nombre del Oferente'",
+          "target_column": "next",
+          "value": "Sociedad Profesional Valio Limitada",
+          "field_name": "Razón Social"
+        }
+      ]
+    }
+
+    Args:
+        tool_context: Contexto de herramienta ADK
+        document_path: Ruta al documento ORIGINAL
+        receta_json: JSON de receta como string
+
+    Returns:
+        Reporte detallado de ediciones aplicadas
+    """
+    try:
+        # Parsear receta
+        try:
+            receta = json.loads(receta_json)
+        except json.JSONDecodeError as e:
+            return f"❌ Error al parsear JSON de receta: {str(e)}"
+
+        if "edits" not in receta:
+            return "❌ Error: Receta debe contener campo 'edits'"
+
+        # Abrir documento
+        doc = Document(document_path)
+        ediciones_aplicadas = []
+        warnings = []
+        field_values = {}  # Para verificación
+
+        # Aplicar cada edición
+        for edit_idx, edit in enumerate(receta["edits"]):
+            edit_num = edit_idx + 1
+
+            # Validar campos requeridos
+            required = ["type", "table_identifier", "row_identifier", "target_column", "value", "field_name"]
+            missing = [f for f in required if f not in edit]
+            if missing:
+                warnings.append(f"⚠️ Edit {edit_num}: Faltan campos requeridos: {missing}")
+                continue
+
+            # Solo soportamos fill_table_cell por ahora
+            if edit["type"] != "fill_table_cell":
+                warnings.append(f"⚠️ Edit {edit_num}: Tipo '{edit['type']}' no soportado")
+                continue
+
+            # Extraer parámetros
+            table_id = edit["table_identifier"]
+            row_id = edit["row_identifier"]
+            target_col_spec = edit["target_column"]
+            value = edit["value"]
+            field_name = edit["field_name"]
+
+            # Registrar para verificación
+            field_values[field_name] = value
+
+            # 1. Encontrar tabla
+            tabla = _find_table_by_content(doc, table_id)
+            if tabla is None:
+                warnings.append(f"❌ Edit {edit_num}: Tabla no encontrada con '{table_id}'")
+                warnings.append(f"   Tablas disponibles: {len(doc.tables)}")
+                continue
+
+            # 2. Encontrar fila en tabla
+            row_idx = _find_row_in_table(tabla, row_id)
+            if row_idx is None:
+                warnings.append(f"❌ Edit {edit_num}: Fila no encontrada con '{row_id}'")
+                warnings.append(f"   Filas en tabla: {len(tabla.rows)}")
+                continue
+
+            # 3. Determinar columna donde se encontró el identificador
+            # (necesario para target_column "next"/"previous")
+            import re
+            if "fila con" in row_id.lower() or "arriba de" in row_id.lower() or "debajo de" in row_id.lower():
+                match = re.search(r"'([^']+)'", row_id)
+                if match:
+                    search_text = match.group(1)
+                else:
+                    search_text = row_id
+            else:
+                search_text = row_id
+
+            identifier_col = 0  # Default
+            row = tabla.rows[row_idx]
+            for col_idx, cell in enumerate(row.cells):
+                if search_text.lower() in cell.text.lower():
+                    identifier_col = col_idx
+                    break
+
+            # 4. Determinar columna objetivo
+            col_idx = _determine_target_column(row, identifier_col, target_col_spec)
+
+            # Verificar que columna está en rango
+            if col_idx >= len(row.cells):
+                warnings.append(f"❌ Edit {edit_num}: Columna {col_idx} fuera de rango (tabla tiene {len(row.cells)} columnas)")
+                continue
+
+            # 5. Obtener celda objetivo
+            celda = row.cells[col_idx]
+
+            # Verificar si celda ya tiene contenido
+            current_content = celda.text.strip()
+            if len(current_content) > 5:
+                warnings.append(f"⚠️ Edit {edit_num}: Celda ya tiene contenido: '{current_content[:50]}'")
+                # Continuar de todas formas (reemplazar)
+
+            # 6. Insertar valor
+            celda.text = value
+            ediciones_aplicadas.append({
+                "edit_num": edit_num,
+                "field_name": field_name,
+                "value": value,
+                "location": f"Tabla, Fila {row_idx}, Columna {col_idx}",
+                "previous_content": current_content if current_content else "[vacío]"
+            })
+
+        # Guardar documento con sufijo
+        output_path = document_path.replace('.docx', '_rellenado.docx')
+        doc.save(output_path)
+
+        # Verificación de redundancias
+        doc_verificacion = Document(output_path)
+        verification = _verify_no_redundancy(doc_verificacion, field_values)
+
+        # Construir reporte
+        reporte = ["✅ Receta de Edición Aplicada\n"]
+        reporte.append(f"**Documento original**: {os.path.basename(document_path)}\n")
+        reporte.append(f"**Documento rellenado**: {os.path.basename(output_path)}\n\n")
+
+        reporte.append(f"## Ediciones Aplicadas ({len(ediciones_aplicadas)})\n\n")
+        for edit in ediciones_aplicadas:
+            reporte.append(f"**{edit['edit_num']}. {edit['field_name']}**\n")
+            reporte.append(f"- Valor: `{edit['value']}`\n")
+            reporte.append(f"- Ubicación: {edit['location']}\n")
+            reporte.append(f"- Contenido previo: {edit['previous_content']}\n\n")
+
+        if warnings:
+            reporte.append(f"## ⚠️ Advertencias ({len(warnings)})\n\n")
+            for warning in warnings:
+                reporte.append(f"- {warning}\n")
+            reporte.append("\n")
+
+        reporte.append("## Verificación de Redundancias\n\n")
+        all_ok = True
+        for field_name, count in verification.items():
+            status = "✅" if count == 1 else "❌"
+            reporte.append(f"- {status} **{field_name}**: aparece {count} vez/veces (debe ser 1)\n")
+            if count != 1:
+                all_ok = False
+
+        if all_ok:
+            reporte.append("\n✅ **VERIFICACIÓN EXITOSA**: Todos los campos aparecen exactamente 1 vez\n")
+        else:
+            reporte.append("\n❌ **REDUNDANCIA DETECTADA**: Algunos campos aparecen más/menos de 1 vez\n")
+
+        reporte.append(f"\n**Documento listo**: {output_path}\n")
+
+        return "".join(reporte)
+
+    except Exception as e:
+        import traceback
+        return f"❌ Error al aplicar receta: {str(e)}\n\nTraceback:\n{traceback.format_exc()}"
