@@ -1,0 +1,173 @@
+{
+  "eval_set_id": "rellenador_experiencia_equipo",
+  "name": "Evaluación Agente Rellenador Experiencia Equipo",
+  "description": "Evalset para probar la capacidad del agente de extraer datos de CVs generados, rellenar formularios de experiencia del equipo con markdown-semantic approach, y manejar casos edge como múltiples CVs, campos pendientes, y errores.",
+  "eval_cases": [
+    {
+      "eval_id": "basic_form_filling",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Por favor, rellena este formulario de experiencia del equipo con los datos del CV generado:\n\nFile ID: 1TEST_FORM_BASIC_ABC123\n\nEl formulario incluye campos para:\n- Nombre del profesional\n- Nacionalidad\n- Profesión/Título\n- Universidad\n- Año de titulación\n- Conocimientos técnicos\n- Experiencia laboral (periodo, empresa, cargo, descripción)"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "test_user",
+        "state": {
+          "cvs_generados": "<!-- [NOMBRE_CANDIDATO] - Juan Pérez García -->\n\n## Juan Pérez García\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniero Civil en Informática**, Universidad de Chile (2015)\n- **Magíster en Ciencias de la Computación**, Universidad de Chile (2017)\n\n### Conocimientos\n\n- Python, Django, FastAPI\n- Google Cloud Platform, AWS\n- Docker, Kubernetes\n- PostgreSQL, MongoDB\n- React, Vue.js\n\n### Certificaciones\n\n- Google Cloud Professional Cloud Architect (2022)\n- AWS Certified Solutions Architect (2021)\n- Certified Kubernetes Administrator (2020)\n\n### Experiencia Laboral\n\n**Periodo:** Enero 2020 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** Arquitecto de Software Senior\n**Cliente:** Banco de Chile\n**Descripción:** Diseño e implementación de arquitectura cloud-native para sistemas críticos del banco. Liderazgo técnico de equipo de 8 desarrolladores. Migración de infraestructura on-premise a Google Cloud Platform, logrando 99.99% de disponibilidad y reducción de costos operacionales en 40%.\n\n**Periodo:** Marzo 2017 – Diciembre 2019\n**Empresa:** Telefónica Chile\n**Cargo:** Ingeniero de Software\n**Descripción:** Desarrollo de APIs REST para plataforma de servicios móviles. Implementación de microservicios con Docker y Kubernetes. Optimización de bases de datos PostgreSQL mejorando performance en 60%."
+        }
+      }
+    },
+    {
+      "eval_id": "multiple_cvs_selection",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Necesito rellenar un formulario de experiencia con uno de los CVs generados.\n\nFile ID: 1TEST_FORM_MULTI_XYZ789\n\n¿Cuál CV debería usar?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Usa el CV de María González López"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "test_user",
+        "state": {
+          "cvs_generados": "<!-- [NOMBRE_CANDIDATO] - Juan Pérez García -->\n\n## Juan Pérez García\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniero Civil Industrial**, Universidad de Santiago (2018)\n\n### Conocimientos\n\n- Python, Java, Spring Boot\n- AWS, Azure\n- Jenkins, GitLab CI\n\n### Experiencia Laboral\n\n**Periodo:** Enero 2019 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** DevOps Engineer\n**Descripción:** Automatización de procesos de CI/CD.\n\n---\n\n<!-- [NOMBRE_CANDIDATO] - María González López -->\n\n## María González López\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniera en Informática**, Pontificia Universidad Católica de Chile (2016)\n- **Diplomado en Big Data y Analytics**, Universidad Adolfo Ibáñez (2019)\n\n### Conocimientos\n\n- Python, R, Scala\n- Apache Spark, Hadoop\n- TensorFlow, PyTorch\n- AWS, Google Cloud Platform\n- SQL, NoSQL (Cassandra, MongoDB)\n\n### Certificaciones\n\n- AWS Certified Data Analytics – Specialty (2021)\n- Google Professional Data Engineer (2020)\n\n### Experiencia Laboral\n\n**Periodo:** Julio 2018 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** Data Engineer Senior\n**Cliente:** Retail Falabella\n**Descripción:** Diseño e implementación de pipelines de datos para procesamiento de millones de transacciones diarias. Arquitectura de data lake en AWS S3 con Apache Spark para análisis en tiempo real. Desarrollo de modelos de machine learning para predicción de demanda.\n\n**Periodo:** Enero 2016 – Junio 2018\n**Empresa:** Entel Digital\n**Cargo:** Analista de Datos\n**Descripción:** Análisis de datos de clientes y generación de reportes ejecutivos. Desarrollo de dashboards interactivos con Power BI y Tableau.\n\n---\n\n<!-- [NOMBRE_CANDIDATO] - Carlos Rodríguez Silva -->\n\n## Carlos Rodríguez Silva\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniero Civil en Computación**, Universidad Técnica Federico Santa María (2014)\n\n### Conocimientos\n\n- Java, Spring, Hibernate\n- Oracle, SQL Server\n- WebLogic, JBoss\n\n### Experiencia Laboral\n\n**Periodo:** Marzo 2015 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** Arquitecto de Soluciones\n**Descripción:** Diseño de arquitectura empresarial para clientes del sector financiero."
+        }
+      }
+    },
+    {
+      "eval_id": "pending_fields_handling",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Rellena el formulario de experiencia del equipo con el CV disponible:\n\nhttps://drive.google.com/file/d/1TEST_FORM_PENDING_DEF456/view\n\nEl formulario tiene campos para:\n- Información personal (nombre, RUT, nacionalidad, teléfono, email)\n- Formación académica\n- Conocimientos\n- Experiencia laboral\n- Referencias profesionales\n\nRellena todo lo que esté disponible en el CV y marca los campos pendientes que falten."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "test_user",
+        "state": {
+          "cvs_generados": "<!-- [NOMBRE_CANDIDATO] - Andrea Muñoz Rojas -->\n\n## Andrea Muñoz Rojas\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniera Civil en Informática**, Universidad de Concepción (2017)\n- **Magíster en Gestión de Tecnologías de la Información**, Universidad de Chile (2020)\n\n### Conocimientos\n\n- Project Management (PMP)\n- Scrum, Agile, Kanban\n- Jira, Confluence, Trello\n- Risk Management\n- Stakeholder Management\n\n### Certificaciones\n\n- Project Management Professional (PMP) (2021)\n- Certified ScrumMaster (CSM) (2019)\n- ITIL Foundation v4 (2020)\n\n### Experiencia Laboral\n\n**Periodo:** Abril 2020 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** Project Manager Senior\n**Cliente:** Ministerio de Salud\n**Descripción:** Gestión de proyecto de transformación digital para sistema nacional de salud. Coordinación de equipos multidisciplinarios (20+ personas). Gestión de presupuesto $500M. Implementación exitosa con 98% de satisfacción del cliente.\n\n**Periodo:** Enero 2018 – Marzo 2020\n**Empresa:** Everis Chile\n**Cargo:** Project Manager\n**Cliente:** BancoEstado\n**Descripción:** Liderazgo de proyectos de desarrollo de software bancario. Gestión de cronogramas, recursos y riesgos. Coordinación con stakeholders internos y externos.\n\n**Periodo:** Junio 2017 – Diciembre 2017\n**Empresa:** Accenture Chile\n**Cargo:** Analista de Proyectos\n**Descripción:** Soporte en planificación y seguimiento de proyectos tecnológicos. Elaboración de reportes de avance y gestión de documentación."
+        }
+      }
+    },
+    {
+      "eval_id": "no_cvs_error",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Rellena este formulario de experiencia del equipo:\n\nFile ID: 1TEST_FORM_NOCVS_GHI789\n\nNecesito el documento rellenado lo antes posible."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "complete_workflow",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Tengo un formulario completo de experiencia del equipo que necesito rellenar.\n\nFile ID: 1TEST_FORM_COMPLETE_JKL012\n\nEl formulario es muy detallado e incluye:\n\n**Sección 1: Información Personal del Profesional**\n- Nombre completo\n- RUT\n- Nacionalidad\n- Teléfono de contacto\n- Email profesional\n\n**Sección 2: Formación Académica**\n- Título profesional\n- Institución de educación superior\n- Año de titulación\n- Postgrados (si aplica)\n\n**Sección 3: Conocimientos Técnicos**\n- Lenguajes de programación\n- Frameworks y herramientas\n- Plataformas cloud\n- Bases de datos\n\n**Sección 4: Certificaciones Profesionales**\n- Nombre de certificación\n- Organismo emisor\n- Año de obtención\n\n**Sección 5: Experiencia Laboral** (hasta 3 experiencias)\n- Para cada experiencia:\n  - Periodo\n  - Empresa\n  - Cargo/Puesto\n  - Cliente (si aplica)\n  - Descripción de responsabilidades y logros\n\n**Sección 6: Referencias Profesionales**\n- Nombre del referente\n- Empresa\n- Cargo\n- Teléfono\n- Email\n\nPor favor:\n1. Extrae los datos del CV generado\n2. Descarga el formulario\n3. Analiza su estructura completa\n4. Genera la receta de edición para todos los campos\n5. Ejecuta el rellenado\n6. Verifica la calidad (sin redundancia)\n7. Guarda como artifact\n8. Dame un reporte detallado con:\n   - Todos los campos rellenados exitosamente\n   - Campos marcados como PENDIENTE (con razón)\n   - Estadísticas de verificación\n   - Link de descarga"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "test_user",
+        "state": {
+          "cvs_generados": "<!-- [NOMBRE_CANDIDATO] - Roberto Valenzuela Martínez -->\n\n## Roberto Valenzuela Martínez\n\n### Información Personal\n\n**Nacionalidad:** Chilena\n\n### Información Académica\n\n- **Ingeniero Civil en Computación e Informática**, Universidad de Chile (2012)\n- **Magíster en Ciencias de la Ingeniería mención Computación**, Universidad de Chile (2015)\n- **Doctor en Ciencias de la Ingeniería mención Computación**, Universidad de Chile (2019)\n\n### Conocimientos\n\n- **Lenguajes:** Python, Java, C++, JavaScript, TypeScript, Go, Rust\n- **Frameworks:** Django, FastAPI, Spring Boot, React, Angular, Vue.js, Node.js\n- **Cloud Platforms:** Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure\n- **Containers & Orchestration:** Docker, Kubernetes, OpenShift, Helm\n- **Databases:** PostgreSQL, MySQL, MongoDB, Redis, Cassandra, Neo4j\n- **Big Data:** Apache Spark, Hadoop, Kafka, Airflow\n- **DevOps:** Jenkins, GitLab CI/CD, GitHub Actions, Terraform, Ansible\n- **Monitoring:** Prometheus, Grafana, ELK Stack, Datadog\n- **Machine Learning:** TensorFlow, PyTorch, Scikit-learn, Keras\n\n### Certificaciones\n\n- Google Cloud Professional Cloud Architect (2023)\n- AWS Certified Solutions Architect – Professional (2022)\n- Certified Kubernetes Administrator (CKA) (2021)\n- Certified Kubernetes Application Developer (CKAD) (2021)\n- Google Professional Data Engineer (2020)\n- Project Management Professional (PMP) (2019)\n\n### Experiencia Laboral\n\n**Periodo:** Enero 2020 – a la fecha\n**Empresa:** Valio SpA\n**Cargo:** Arquitecto de Soluciones Cloud y Tech Lead\n**Cliente:** Banco de Chile\n**Descripción:** Liderazgo técnico y arquitectura de soluciones cloud-native para sistemas críticos de banca digital. Diseño de arquitectura de microservicios en Google Cloud Platform (GCP) usando Kubernetes (GKE), garantizando alta disponibilidad (99.99%) y escalabilidad horizontal. Implementación de pipelines CI/CD con GitLab y Cloud Build. Migración de aplicaciones legacy a arquitectura cloud-native, logrando reducción de 45% en costos operacionales y mejora de 60% en tiempo de deployment. Liderazgo de equipo multidisciplinario de 12 profesionales (arquitectos, desarrolladores, DevOps). Implementación de estrategia multi-cloud con disaster recovery en AWS. Mentoría técnica y definición de estándares de desarrollo.\n\n**Periodo:** Marzo 2017 – Diciembre 2019\n**Empresa:** Telefónica Chile (Movistar)\n**Cargo:** Ingeniero de Software Senior\n**Cliente:** Clientes corporativos Telefónica\n**Descripción:** Desarrollo y mantenimiento de plataforma de servicios digitales para clientes corporativos. Diseño e implementación de APIs REST/GraphQL para integración con sistemas legacy. Arquitectura de microservicios con Spring Boot y Docker. Implementación de event-driven architecture usando Apache Kafka. Optimización de bases de datos PostgreSQL y MongoDB, mejorando performance en 70%. Desarrollo de features para aplicaciones móviles (React Native). Implementación de observabilidad con ELK Stack y Prometheus. Participación en code reviews y definición de mejores prácticas de desarrollo.\n\n**Periodo:** Enero 2015 – Febrero 2017\n**Empresa:** Globant Chile\n**Cargo:** Desarrollador Full Stack\n**Cliente:** Banco Santander Chile\n**Descripción:** Desarrollo de aplicaciones web para banca digital usando Java (Spring Framework) y Angular. Implementación de funcionalidades de onboarding digital y apertura de cuentas. Integración con APIs de core bancario (SOAP/REST). Desarrollo de tests automatizados (JUnit, Mockito, Jasmine). Participación en ceremonias ágiles (Scrum). Optimización de queries SQL en Oracle Database. Soporte en ambientes de producción y resolución de incidentes críticos. Documentación técnica y funcional de desarrollos."
+        }
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ from google.adk.tools import FunctionTool
 from agent.models import MODEL_GEMINI_2_5_PRO
 from agent.tools.google_drive_utils import (
     descargar_documento_word,
-    listar_archivos_drive
+    listar_archivos_drive,
 )
 from agent.tools.consultar_datos_oferente import consultar_datos_oferente
 from agent.tools.artifact_utils import save_file_as_artifact
@@ -13,7 +13,7 @@ from agent.tools.markdown_to_docx import load_artifacts
 from agent.tools.rellenar_formulario_docx import (
     analizar_estructura_documento,
     convertir_docx_a_markdown,
-    aplicar_receta_edicion
+    aplicar_receta_edicion,
 )
 
 # Crear herramientas de Google Drive
@@ -26,7 +26,9 @@ artifact_save_tool = FunctionTool(func=save_file_as_artifact)
 # Crear herramientas para enfoque markdown-semántico
 convertir_markdown_tool = FunctionTool(func=convertir_docx_a_markdown)
 aplicar_receta_tool = FunctionTool(func=aplicar_receta_edicion)
-analizar_documento_tool = FunctionTool(func=analizar_estructura_documento)  # Para debugging
+analizar_documento_tool = FunctionTool(
+    func=analizar_estructura_documento
+)  # Para debugging
 
 agente_rellenador_formularios = None
 nombre_agente = "agente_rellenador_formularios"
@@ -201,7 +203,7 @@ try:
         artifact_save_tool,
         convertir_markdown_tool,
         aplicar_receta_tool,
-        analizar_documento_tool  # Para debugging
+        analizar_documento_tool,  # Para debugging
     ]
 
     agente_rellenador_formularios = Agent(
@@ -212,7 +214,10 @@ try:
             top_p=0.5,
         ),
         output_key=output_key,
-        description="Agente especializado en rellenar formularios usando análisis semántico markdown + python-docx",
+        description="""
+        Agente especializado en rellenar los formularios y documentos anexos a las licitaciones públicas utilizando datos del oferente.
+        IMPORANTE: Este Agente no es el adecuado para rellenar documentos relacionados con la experiencia del equipo de trabajo. Utiliza otro agente para esa finalidad.
+        """,
         tools=tools,
         after_tool_callback=load_artifacts,
         instruction=INSTRUCTION,

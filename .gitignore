@@ -239,3 +239,6 @@ terraform.rc
 # planout
 
 GEMINI.md
+
+# ADK eval wrappers (auto-generated)
+.adk_eval_wrappers/

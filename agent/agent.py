@@ -8,6 +8,7 @@ from agent.agente_especialista_cvs import agente_especialista_cvs
 from agent.agente_especialista_licitiaciones import agente_especialista_licitaciones
 from agent.agente_generador_formularios import agente_generador_formularios
 from agent.agente_rellenador_formularios import agente_rellenador_formularios
+from agent.agente_rellenador_experiencia_equipo import agente_rellenador_experiencia_equipo
 from agent.models import MODEL_GEMINI_2_5_FLASH_LITE
 
 def inicializar_estado(callback_context: CallbackContext) -> Optional[types.Content]:
@@ -31,6 +32,7 @@ try:
             agente_conversador,
             agente_generador_formularios,
             agente_rellenador_formularios,
+            agente_rellenador_experiencia_equipo,
             agente_especialista_cvs,
         ],
         description="Agente orquestador encargado de la ejecución de los agentes especializados.",
@@ -39,6 +41,7 @@ try:
         - agente_especialista_licitaciones: Análisis y evaluación de licitaciones.
         - agente_generador_formularios: Generación de formularios anexos de la licitación como archivos descargables en formato DOCX.
         - agente_rellenador_formularios: Rellenado automático de formularios de licitación con datos del oferente (Valio). Usar cuando el usuario proporcione un documento Word en Google Drive que debe ser completado con información de la empresa.
+        - agente_rellenador_experiencia_equipo: Rellenado de formularios de experiencia del equipo de trabajo usando CVs generados previamente. Usar cuando el usuario solicite completar formularios de perfiles profesionales o experiencia de equipo.
         - agente_especialista_cvs: Evaluación de curriculums basadonse en los requerimientos tecnicos de la licitación.
         - agente_conversador: Atender cualquier solicitud del usuario que no pueda ser delegada a los agentes especializados.
 

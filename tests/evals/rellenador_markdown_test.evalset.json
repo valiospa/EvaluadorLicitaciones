@@ -1,0 +1,91 @@
+{
+  "eval_set_id": "rellenador_markdown_test",
+  "name": "Evaluación Comparativa - Enfoque Markdown vs Original",
+  "description": "Evalset para comparar el enfoque markdown-semántico con el enfoque original usando documento real (ANEXOS_ECO.docx)",
+  "eval_cases": [
+    {
+      "eval_id": "test_basico_markdown",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Necesito que analices y rellenes este formulario:\n\nRuta local: experimento_rellenar_doc/ANEXOS_ECO.docx\n\nPor favor:\n1. Analiza el documento (convierte a markdown si estás en modo markdown, o usa analizar_estructura si estás en modo original)\n2. Identifica todos los campos rellenables\n3. Obtén los datos de Valio con consultar_datos_oferente\n4. Rellena el formulario con los datos apropiados\n5. Verifica que no hay redundancias (cada dato debe aparecer exactamente 1 vez)\n6. Guarda el documento como artifact descargable\n7. Dame un reporte detallado con los campos rellenados y el resultado de la verificación"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "test_identificacion_campos",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Tengo este documento: experimento_rellenar_doc/ANEXOS_ECO.docx\n\nAntes de rellenarlo, necesito que me digas:\n1. Cuántas tablas tiene el documento\n2. Qué campos identificas que se pueden rellenar\n3. Qué datos de Valio tienes disponibles para llenar esos campos\n4. Si hay algún campo que no se puede llenar porque falta información"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "test_verificacion_redundancia",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Rellena el documento experimento_rellenar_doc/ANEXOS_ECO.docx\n\nEs CRÍTICO que verifiques que:\n- El RUT de Valio aparece EXACTAMENTE 1 vez en el documento final\n- La razón social aparece EXACTAMENTE 1 vez\n- El representante legal aparece EXACTAMENTE 1 vez\n\nSi algún dato aparece más de una vez, es un error grave. Reporta el conteo de cada campo."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "" }],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "asistente_licitaciones",
+        "user_id": "evaluador",
+        "state": {}
+      }
+    }
+  ]
+}
