@@ -30,10 +30,10 @@ variable "vertexai_agent_engine_resource_id" {
   type        = string
 }
 
-variable "google_api_key" {
-  description = "API Key de Google Gemini"
-  type        = string
-}
+# variable "google_api_key" {
+#   description = "API Key de Google Gemini"
+#   type        = string
+# }
 
 variable "experiencia_valio_spreadsheet_id" {
   description = "ID de la hoja de cálculo con las experiencias de Valio"

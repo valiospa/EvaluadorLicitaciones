@@ -3,7 +3,7 @@
 Este módulo contiene la configuración de Terraform para desplegar la aplicación como un servicio multi-contenedor en Google Cloud Run.
 
 ## Estado remoto
-El estado de Terraform se almacena en el bucket: `dev_asistente_licitaciones_tf_state`.
+El estado de Terraform se almacena en el bucket: `prod_asistente_licitaciones_tf_state`.
 
 ## Arquitectura
 La aplicación se despliega como un servicio de Cloud Run con tres contenedores:
@@ -17,7 +17,7 @@ La aplicación se despliega como un servicio de Cloud Run con tres contenedores:
 - `outputs.tf`: Salidas útiles del despliegue
 
 ## Prerrequisitos
-1. Tener configurado el proyecto de GCP: `gcloud config set project gen-lang-client-0911044727`
+1. Tener configurado el proyecto de GCP: `gcloud config set project aplicacion-licitaciones`
 2. Tener habilitadas las APIs necesarias:
    - Vertex AI API
    - `spreadsheets.googleapis.com`

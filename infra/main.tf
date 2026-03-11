@@ -1,7 +1,7 @@
 terraform {
   required_version = ">= 1.4.0"
   backend "gcs" {
-    bucket = "dev_asistente_licitaciones_tf_state"
+    bucket = "prod_asistente_licitaciones_tf_state"
     prefix = "terraform/state"
   }
   required_providers {
@@ -95,10 +95,10 @@ resource "google_cloud_run_v2_service" "app" {
         name  = "GS_ARTIFACT_BUCKET_NAME"
         value = var.gs_artifact_bucket_name
       }
-      env {
-        name  = "GOOGLE_API_KEY"
-        value = var.google_api_key
-      }
+      # env {
+      #   name  = "GOOGLE_API_KEY"
+      #   value = var.google_api_key
+      # }
       env {
         name  = "GOOGLE_GENAI_USE_VERTEXAI"
         value = "TRUE"

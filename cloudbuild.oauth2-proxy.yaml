@@ -2,8 +2,8 @@ steps:
 - name: 'gcr.io/cloud-builders/docker'
   args: ['pull', '--platform=linux/amd64', 'quay.io/oauth2-proxy/oauth2-proxy:latest']
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['tag', 'quay.io/oauth2-proxy/oauth2-proxy:latest', 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest']
+  args: ['tag', 'quay.io/oauth2-proxy/oauth2-proxy:latest', 'us-west1-docker.pkg.dev/aplicacion-licitaciones/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest']
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['push', 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest']
+  args: ['push', 'us-west1-docker.pkg.dev/aplicacion-licitaciones/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest']
 images:
-- 'us-west1-docker.pkg.dev/gen-lang-client-0911044727/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest'
+- 'us-west1-docker.pkg.dev/aplicacion-licitaciones/asistente-licitaciones-repo/asistente-licitaciones-oauth2-proxy:latest'

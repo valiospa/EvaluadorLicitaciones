@@ -1,9 +1,10 @@
  .PHONY: tfapply deployall updateapp help eval eval-list eval-clean
 
 # Variables
-PROJECT_ID := gen-lang-client-0911044727
+PROJECT_ID := aplicacion-licitaciones
 REGION := us-west1
 REPO_NAME := asistente-licitaciones-repo
+IMAGE_NAME_PREFIX := asistente-licitaciones
 IMAGE_NAME := asistente-licitaciones-app
 SERVICE_NAME := asistente-licitaciones-app
 
@@ -38,6 +39,22 @@ updateapp:
 		--region=$(REGION) \
 		--container="app" \
 		--image="$(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(REPO_NAME)/$(IMAGE_NAME):latest"
+
+updatenginx:
+	gcloud builds submit --project=$(PROJECT_ID) --config cloudbuild.nginx.yaml . && \
+	gcloud run deploy $(SERVICE_NAME) \
+		--project=$(PROJECT_ID) \
+		--region=$(REGION) \
+		--container="nginx" \
+		--image="$(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(REPO_NAME)/$(IMAGE_NAME_PREFIX)-nginx:latest"
+
+updateoauth2-proxy:
+	gcloud builds submit --project=$(PROJECT_ID) --config cloudbuild.oauth2-proxy.yaml . && \
+	gcloud run deploy $(SERVICE_NAME) \
+		--project=$(PROJECT_ID) \
+		--region=$(REGION) \
+		--container="app" \
+		--image="$(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(REPO_NAME)/$(IMAGE_NAME_PREFIX)oauth2-proxy:latest"
 
 # ==============================
 # ADK Evaluations (via CLI)

@@ -24,13 +24,43 @@ Siga estos pasos para un despliegue completo desde cero o para realizar actualiz
 
 ### 2.1. Prerrequisitos
 
+- [uv](https://docs.astral.sh/uv/) manejador de paquetes de Python.
 - [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) (`gcloud`) instalado y autenticado.
 - [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) instalado.
 - Permisos de IAM adecuados en su cuenta de GCP para gestionar Artifact Registry, Cloud Build y Cloud Run.
+- En Google Drive crear la carpeta Recursos y **guardar el Excel llamado "Resumen_Experiencias_Valio.xlsx"**.
+- Guardar el *id* del documento en Drive. Se puede obtener abriendo el Excel y copiando de la url. Ejemplo: `https://docs.google.com/spreadsheets/d/1wGXEhJHsM9Trsuo38pMiXNdoie7fPaP8/edit?gid=914681880#gid=914681880`. El id es `1wGXEhJHsM9Trsuo38pMiXNdoie7fPaP8`
 
 ### 2.2. Despliegue Inicial (Desde Cero)
 
 #### Paso 1: Configurar el Proyecto de GCP
+
+Establecer zona (usar: us-west1-a)
+```bash
+gcloud config set compute/zone us-west1-a
+```
+
+Establecer región
+```bash
+gcloud config set compute/region us-west1
+```
+
+Crear nueva configuración
+```bash
+gcloud config configurations create aplicacion-licitaciones
+```
+
+Autenticación para Application aplicacion-licitaciones
+```bash
+gcloud auth login
+```
+
+Establecer cuota de proyecto a aplicacion-licitaciones
+```bash
+gcloud auth application-default set-quota-project aplicacion-licitaciones
+```
+
+#### Paso 2: Configurar el Proyecto de GCP
 
 Asegúrese de que `gcloud` esté apuntando al proyecto correcto:
 
@@ -38,9 +68,67 @@ Asegúrese de que `gcloud` esté apuntando al proyecto correcto:
 gcloud config set project <ID_PROJECTO_GOOGLE_CLOUD>
 ```
 
-#### Paso 2: Desplegar Infraestructura y Aplicación
+#### Paso 3: Configurar Google OAuth
 
-Desde la raíz del proyecto, ejecute:
+Dirigirse a la configuración de un nuevo cliente OAuth
+Google Auth Platform -> Descripción general -> Crear desarrollo de la marca
+
+1. Información de la app
+- Nombre de la aplicación: Asistente Licitaciones
+- Correo electrónico de asistencia al usuario: contactovalio@gmail.com
+
+2. Público
+- Externo. **Seleccionar este**. En etapa de Pruebas.
+
+3. Crear Cliente (OAuth)
+- Tipo: Aplicación Web
+- Nombre: Asistente Licitaciones
+- URI: `http://localhost:9000`
+- URIs de redireccionamiento autorizados: `http://localhost:9000/oauth2/callback`
+- Crear
+- **Guardar json**, contiene id de cliente, secreto de cliente
+
+#### Paso 4: Desplegar Infraestructura y Aplicación
+
+1. Crear bucket donde se guardará la configuración de Terraform
+	- En Google Cloud ir a Cloud Storage -> Buckets
+	- Crear bucket con nombre unico en la región `us-west1`. Clase `standard`.
+	- No debe ser publico. Aceptar sugerencia de impedimento de acceso publico.
+
+2. _En la raiz del repositorio_ ejecutar lo siguiente respetando el orden:
+
+```bash
+# 1
+make updateoauth2-proxy # Es esperable que falle en la etapa de despliegue con...
+X Deploying...
+  - Creating Revision...
+  . Routing traffic...
+Deployment failed
+
+# 2
+make updatenginx # Es esperable que falle en la etapa de despliegue con...
+X Deploying...
+  - Creating Revision...
+  . Routing traffic...
+Deployment failed
+
+# 3
+make updateapp # Este debería resultar exitoso.
+```
+
+3. **Obtener url publica de la aplicación en Cloud Run -> Servicios. Copiar la URL**
+
+4. Actualizar las variables del proyecto
+	- Ir al archivo `infra/terraform.tfvars`
+	- No cambiar el valor para `region`
+
+5. Actualizar url publica y callback en configuración de OAuth.
+
+	- En Google Cloud ir a Google OAuth Platform -> Clientes
+	- Agregar URL y URL callback usando la url publica del servicio de Cloud Run.
+
+
+**Una vez completado lo anterior**. Desde la raíz del proyecto, ejecute:
 
 ```bash
 make deployall
@@ -50,6 +138,23 @@ Este comando:
 1. Aplica la configuración de Terraform para crear la infraestructura
 2. Construye y sube las imágenes Docker usando Cloud Build
 3. Despliega el servicio en Cloud Run
+
+**IMPORTANTE**: Debido a que esta configuración depende del id del VertexAI Agent Engine, incialmente la aplicación no funcionará, pero una vez se conoca la url del servidor y el id del VertexAI Agent Engine, se reemplaza en la configuración y debería comenzar a funcionar.
+
+#### Paso 5: Crear Despliegue de VertexAI Agent Engine
+
+_Desde la raiz del repositorio_. Ejecutar...
+
+```bash
+uv sync
+source .venv/bin/activate
+python3 provision_vertexai_engine.py
+```
+
+#### Paso 5: Actualizar url de aplicación en Despliegue
+
+
+
 
 ### 2.3. Actualizaciones Incrementales
 
