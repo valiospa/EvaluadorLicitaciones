@@ -10,6 +10,7 @@ from agent.agente_generador_formularios import agente_generador_formularios
 from agent.agente_rellenador_formularios import agente_rellenador_formularios
 from agent.agente_rellenador_experiencia_equipo import agente_rellenador_experiencia_equipo
 from agent.models import MODEL_GEMINI_2_5_FLASH_LITE
+from agent.tools.docx_to_markdown_callback import convertir_docx_a_markdown_callback
 
 def inicializar_estado(callback_context: CallbackContext) -> Optional[types.Content]:
     state = callback_context.state
@@ -36,6 +37,7 @@ try:
             agente_especialista_cvs,
         ],
         description="Agente orquestador encargado de la ejecución de los agentes especializados.",
+        before_model_callback=convertir_docx_a_markdown_callback,
         instruction="""
         Eres un Asistente Orquestador encargado de la ejecución de los agentes especializados. Delega las tareas de la siguiente manera:
         - agente_especialista_licitaciones: Análisis y evaluación de licitaciones.

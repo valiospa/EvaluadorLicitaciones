@@ -12,6 +12,7 @@ from agent.tools.rellenar_formulario_docx import (
     convertir_docx_a_markdown,
     aplicar_receta_edicion,
 )
+from agent.tools.docx_to_markdown_callback import convertir_docx_a_markdown_callback
 
 # Crear herramientas
 tool_extraer_datos_cv = FunctionTool(func=extraer_datos_cv)
@@ -452,6 +453,7 @@ try:
         output_key=output_key,
         description="Agente especializado en rellenar formularios de experiencia del equipo de trabajo usando datos de CVs generados previamente.",
         tools=tools,
+        before_model_callback=convertir_docx_a_markdown_callback,
         after_tool_callback=load_artifacts,
         instruction=INSTRUCTION,
     )

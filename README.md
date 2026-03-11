@@ -35,7 +35,7 @@ Siga estos pasos para un despliegue completo desde cero o para realizar actualiz
 Asegúrese de que `gcloud` esté apuntando al proyecto correcto:
 
 ```bash
-gcloud config set project gen-lang-client-0911044727
+gcloud config set project <ID_PROJECTO_GOOGLE_CLOUD>
 ```
 
 #### Paso 2: Desplegar Infraestructura y Aplicación

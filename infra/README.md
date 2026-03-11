@@ -19,6 +19,9 @@ La aplicación se despliega como un servicio de Cloud Run con tres contenedores:
 ## Prerrequisitos
 1. Tener configurado el proyecto de GCP: `gcloud config set project gen-lang-client-0911044727`
 2. Tener habilitadas las APIs necesarias:
+   - Vertex AI API
+   - `spreadsheets.googleapis.com`
+   - `drive.googleapis.com`
    - `cloudbuild.googleapis.com`
    - `run.googleapis.com`
    - `artifactregistry.googleapis.com`
