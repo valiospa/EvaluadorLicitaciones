@@ -37,7 +37,8 @@ try:
             agente_especialista_cvs,
         ],
         description="Agente orquestador encargado de la ejecución de los agentes especializados.",
-        before_model_callback=convertir_docx_a_markdown_callback,
+        # TODO: Revisar casos donde falla con licitaciones validas
+        # before_model_callback=convertir_docx_a_markdown_callback,
         instruction="""
         Eres un Asistente Orquestador encargado de la ejecución de los agentes especializados. Delega las tareas de la siguiente manera:
         - agente_especialista_licitaciones: Análisis y evaluación de licitaciones.
